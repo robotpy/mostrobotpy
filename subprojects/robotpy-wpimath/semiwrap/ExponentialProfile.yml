@@ -1,5 +1,24 @@
+functions:
+  IncrementAndGetExponentialProfileInstances:
+    ignore: true
+
 classes:
   wpi::math::ExponentialProfile:
+<<<<<<< checkout/subprojects/robotpy-wpimath/semiwrap/ExponentialProfile.yml
+    force_no_trampoline: true
+    doc_code_blocks:
+    - |
+      constraints = ExponentialProfile.Constraints.from_characteristics(MAX_V, kV, kA)
+      previous_profiled_reference = ExponentialProfile.State(initial_reference, 0.0)
+    - |
+      sample = ExponentialProfile.generate(
+          constraints, previous_profiled_reference, unprofiled_reference
+      ).sample_at(time_since_previous_update)
+      previous_profiled_reference = ExponentialProfile.State(
+          sample.position, sample.velocity
+      )
+||||||| baseline/subprojects/robotpy-wpimath/semiwrap/ExponentialProfile.yml
+=======
     doc_code_blocks:
     - |
       constraints = ExponentialProfile.Constraints.from_characteristics(MAX_V, kV, kA)
@@ -9,21 +28,15 @@ classes:
       previous_profiled_reference = profile.calculate(
           time_since_previous_update, previous_profiled_reference, unprofiled_reference
       )
+>>>>>>> destination/subprojects/robotpy-wpimath/semiwrap/ExponentialProfile.yml
     force_type_casters:
     - wpi::units::meters_per_second_t
     template_params:
     - Distance
     - Input
     methods:
-      ExponentialProfile:
-      Calculate:
-      CalculateInflectionPoint:
-        overloads:
-          const State&, const State& [const]:
-      TimeLeftUntil:
-      CalculateProfileTiming:
-        overloads:
-          const State&, const State& [const]:
+      Interpolate:
+      Generate:
   wpi::math::ExponentialProfile::Constraints:
     attributes:
       maxInput:
@@ -54,12 +67,6 @@ classes:
       operator==:
     inline_code: |
       .def(py::init<Distance_t, Velocity_t>())
-  wpi::math::ExponentialProfile::ProfileTiming:
-    attributes:
-      inflectionTime:
-      totalTime:
-    methods:
-      IsFinished:
 
 templates:
   ExponentialProfile:
