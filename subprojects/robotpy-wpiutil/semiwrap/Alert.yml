@@ -16,8 +16,6 @@ classes:
   wpi::util::detail::AlertFactory:
     ignore: true
   wpi::util::Alert:
-<<<<<<< baseline/subprojects/robotpy-wpiutil/semiwrap/Alert.yml
-=======
     doc_code_blocks:
     - |
       from wpiutil import Alert
@@ -30,7 +28,6 @@ classes:
 
           def fault_detected(self, fault_detected: bool):
               self.alert.set(fault_detected)
->>>>>>> destination/subprojects/robotpy-wpiutil/semiwrap/Alert.yml
     enums:
       Level:
     methods:

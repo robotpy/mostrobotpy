@@ -17,10 +17,7 @@
 #include "wpi/telemetry/TelemetryEntry.hpp"
 #include "wpi/telemetry/TelemetryLoggable.hpp"
 #include "wpi/telemetry/TelemetryRegistry.hpp"
-<<<<<<< baseline/subprojects/robotpy-telemetry/telemetry/src/rpy/PyTelemetryTable.cpp
-=======
 #include "wpi/util/json.hpp"
->>>>>>> destination/subprojects/robotpy-telemetry/telemetry/src/rpy/PyTelemetryTable.cpp
 
 namespace py = pybind11;
 
@@ -134,15 +131,12 @@ void PyTelemetryTable::SetProperty(std::string_view name, std::string_view key,
   m_table->SetProperty(name, key, value);
 }
 
-<<<<<<< baseline/subprojects/robotpy-telemetry/telemetry/src/rpy/PyTelemetryTable.cpp
-=======
 void PyTelemetryTable::LogUnit(std::string_view name, double value,
                                std::string_view unit) const {
   m_table->SetProperty(name, "unit", wpi::util::json(unit).to_string());
   m_table->Log(name, value);
 }
 
->>>>>>> destination/subprojects/robotpy-telemetry/telemetry/src/rpy/PyTelemetryTable.cpp
 void PyTelemetryTable::Log(std::string_view name, py::object value,
                            py::typing::Optional<ElementType> elementType,
                            std::string_view typeString) const {

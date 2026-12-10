@@ -79,8 +79,6 @@ class PyTelemetryTable {
                    std::string_view value);
 
   /**
-<<<<<<< baseline/subprojects/robotpy-telemetry/telemetry/src/rpy/PyTelemetryTable.h
-=======
    * Logs a double value with unit metadata.
    *
    * Sets the JSON-encoded "unit" property before logging the value.
@@ -94,7 +92,6 @@ class PyTelemetryTable {
                std::string_view unit) const;
 
   /**
->>>>>>> destination/subprojects/robotpy-telemetry/telemetry/src/rpy/PyTelemetryTable.h
    * Logs a telemetry value.
    *
    * Sequences must pass an explicit element_type. Use bool, int, float, or str
