@@ -22,11 +22,11 @@ wrapper = "2027.0.0a8"
 
 [params]
 
-wpilib_bin_version = "2027.0.0-alpha-8-3-g2612c9c88"
+wpilib_bin_version = "2027.0.0-alpha-8-207-g5abe07dcc"
 wpilib_bin_url = "https://frcmaven.wpi.edu/artifactory/development"
 # wpilib_bin_url = "https://frcmaven.wpi.edu/artifactory/development"
 
-mrclib_bin_version = "2027.1.0-alpha-1-116-g5288562"
+mrclib_bin_version = "2027.1-1.0-3-g99c91f3"
 mrclib_bin_url = "https://frcmaven.wpi.edu/artifactory/development"
 mrclib_artifacts = [
     "mrclib-cpp",
@@ -79,7 +79,7 @@ robotpy_sim = "robotpy_sim.2027"
 robotpy_cli = "robotpy_cli.2027"
 
 [params.requirements]
-semiwrap = "~=0.8.0"
+semiwrap = "~=0.9.0"
 hatch-meson = "~=0.1.2"
 hatch-nativelib = "~=0.2.2"
 hatch-robotpy = "~=0.2.1"
