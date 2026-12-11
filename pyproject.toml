@@ -1,0 +1,5 @@
+[tool.black]
+# Generated protobuf code synced from allwpilib, which excludes it from black the same way
+extend-exclude = '''
+_pb2\.pyi?$
+'''
