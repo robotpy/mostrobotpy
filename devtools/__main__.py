@@ -66,11 +66,10 @@ def regen_generated(ctx: Context):
         [
             sys.executable,
             str(hids_dir / "generate_hids.py"),
-            "--skip_hids",
-            "--skip_first_ds_non_python",
+            "--skip_non_python",
             "--template_root",
             str(hids_dir / "templates"),
-            "--first_ds_schema_file",
+            "--schema_file",
             str(hids_dir / "first_ds_hids.json"),
             "--python_output_directory",
             str(root / "subprojects" / "robotpy-commands-v2"),
