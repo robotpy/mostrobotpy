@@ -31,7 +31,9 @@ class MyRobot(wpilib.TimedRobot):
         """Robot initialization function"""
         super().__init__()
 
-        self.encoder = wpilib.Encoder(2, 3, False, wpilib.Encoder.EncodingType.X4)
+        self.encoder = wpilib.QuadratureEncoder(
+            2, 3, False, wpilib.QuadratureEncoder.EncodingType.X4
+        )
 
         # Defines how far the mechanism attached to the encoder moves per pulse. In
         # this case, we assume that a 360 count encoder is directly
@@ -41,5 +43,5 @@ class MyRobot(wpilib.TimedRobot):
 
     @override
     def teleop_periodic(self):
-        telemetry.log("Encoder Distance", self.encoder.get_distance())
-        telemetry.log("Encoder Rate", self.encoder.get_rate())
+        telemetry.log("Quadrature Encoder Distance", self.encoder.get_distance())
+        telemetry.log("Quadrature Encoder Rate", self.encoder.get_rate())
