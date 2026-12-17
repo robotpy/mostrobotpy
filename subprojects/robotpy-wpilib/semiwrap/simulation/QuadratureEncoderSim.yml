@@ -1,14 +1,14 @@
 extra_includes:
-- wpi/hardware/rotation/Encoder.hpp
+- wpi/hardware/rotation/QuadratureEncoder.hpp
 
 classes:
-  wpi::sim::EncoderSim:
+  wpi::sim::QuadratureEncoderSim:
     force_type_casters:
     - std::function
     methods:
-      EncoderSim:
+      QuadratureEncoderSim:
         overloads:
-          const Encoder&:
+          const QuadratureEncoder&:
       CreateForChannel:
       CreateForIndex:
       RegisterInitializedCallback:
