@@ -3,8 +3,13 @@ defaults:
 
 enums:
   State:
-    inline_code: |
-      .def("__str__", &SysIdRoutineLog::StateEnumToString, py::prepend())
+
+# Native enums are Python classes once semiwrap finalizes them.
+inline_code: |
+  auto state = pkg_sysid.attr("State");
+  state.attr("__str__") = py::cpp_function(
+      &wpi::sysid::SysIdRoutineLog::StateEnumToString,
+      py::name("__str__"), py::is_method(state));
 
 classes:
   wpi::sysid::SysIdRoutineLog:
