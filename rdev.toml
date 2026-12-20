@@ -9,7 +9,6 @@
 #
 
 [py_versions]
-
 # Usually the same as wpilib_bin_version
 native = "2027.0.0a8.post1"
 
@@ -21,25 +20,25 @@ halsim_native = "2027.0.0a8.post1"
 wrapper = "2027.0.0a8.post1"
 
 [params]
+wpilib_bin_version = "2027.1-1.0-beta"
+wpilib_bin_url = "https://frcmaven.wpi.edu/artifactory/release"
 
-wpilib_bin_version = "2027.0.0-alpha-8-207-g5abe07dcc"
-wpilib_bin_url = "https://frcmaven.wpi.edu/artifactory/development"
-# wpilib_bin_url = "https://frcmaven.wpi.edu/artifactory/development"
-
-mrclib_bin_version = "2027.1-1.0-3-g99c91f3"
-mrclib_bin_url = "https://frcmaven.wpi.edu/artifactory/development"
+mrclib_bin_version = "2027.1.3"
+mrclib_bin_url = "https://frcmaven.wpi.edu/artifactory/release"
 mrclib_artifacts = [
     "mrclib-cpp",
 ]
 
 # Don't update these maven artifacts
 exclude_artifacts = [
-    "opencv-cpp"
+    "opencv-cpp",
 ]
 
 robot_wheel_platform = "linux-systemcore"
 
 known_words = [
+    "2D",
+    "3D",
     "3V3",
     "5V",
     "CAN",
@@ -47,14 +46,21 @@ known_words = [
     "DS",
     "FMS",
     "FPGA",
+    "FPS",
     "HAL",
     "HTTP",
     "I2C",
+    "ID",
     "IMU",
     "JNI",
     "JSON",
+    "LED",
+    "MB",
     "mDNS",
+    "MT1",
+    "MT2",
     "NT",
+    "OCR",
     "OpMode",
     "PCM",
     "PDH",
@@ -64,10 +70,13 @@ known_words = [
     "PWM",
     "RIO",
     "SPI",
+    "TX",
+    "TY",
     "URI",
     "URL",
     "USB",
     "VIn",
+    "XY",
 ]
 
 [params.entrypoints]
@@ -148,7 +157,6 @@ robot = false
 [subprojects."robotpy-wpiutil"]
 py_version = "wrapper"
 robot = true
-
 
 [subprojects."robotpy-telemetry"]
 py_version = "wrapper"
