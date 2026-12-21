@@ -1,23 +1,22 @@
 #
 # This is used by ./rdev.sh to manage the various robotpy packages
 #
-# allwpilib-based python wheel versioning is xxxx.x.x.y:
-# - x is the upstream version
-# - y are specific robotpy patches when we release out of band
-#
-# Beta releases are always YEAR.0.0bX[.postX]
+# WPILib YEAR.IMAGE-MAJOR.MINOR maps to RobotPy YEAR.MAJOR.MINOR.
+# YEAR.IMAGE identifies compatible Systemcore images. RobotPy keeps the year
+# and WPILib's software versions (MAJOR breaks compatibility, MINOR does not).
+# WPILib's -beta label is informational; RobotPy numbers betas using PEP 440:
+# 2027.1-1.0-beta -> 2027.1.0b1.
+# When needed, append a RobotPy-specific patch number for out-of-band releases:
+# YEAR.MAJOR.MINOR.N for stable releases or YEAR.MAJOR.MINORbX.postN for betas.
 #
 
 [py_versions]
-# Usually the same as wpilib_bin_version
-native = "2027.0.0a8.post1"
+native = "2027.1.0b1"
+halsim_native = "2027.1.0b1"
 
-# Will eventually sync with native
-halsim_native = "2027.0.0a8.post1"
-
-# Usually similar to native, but subminor version is bumped for bugfixes
+# Usually matches native, except for wrapper-only fixes
 # - ./rdev.sh ci check_tag will fail if this doesn't match current tag
-wrapper = "2027.0.0a8.post1"
+wrapper = "2027.1.0b1"
 
 [params]
 wpilib_bin_version = "2027.1-1.0-beta"
