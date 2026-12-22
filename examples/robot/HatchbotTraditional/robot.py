@@ -62,7 +62,7 @@ class MyRobot(commands2.TimedCommandRobot):
         self.complex_auto = ComplexAuto(self.drive, self.hatch)
 
         # Chooser
-        self.chooser = tunables.Selectable()
+        self.chooser = tunables.Selectable[commands2.Command]()
 
         # Add commands to the autonomous command chooser
         self.chooser.add_default("Simple Auto", self.simple_auto)

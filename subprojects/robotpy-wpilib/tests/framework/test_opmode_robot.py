@@ -3,7 +3,7 @@ import sys
 import textwrap
 import threading
 from pathlib import Path
-from typing import get_args, get_origin, get_overloads, get_type_hints
+from typing import get_args, get_origin, get_overloads, get_type_hints, override
 
 import pytest
 
@@ -600,6 +600,7 @@ def test_automatic_publication_bypasses_python_override():
         pass
 
     class OverrideRobot(OpModeRobot):
+        @override
         def publish_opmodes(self):
             raise AssertionError("automatic publication called Python override")
 
@@ -1454,6 +1455,7 @@ class MockOpMode(OpMode):
         self.opmode_run_count = 0
         self.opmode_stop_count = 0
 
+    @override
     def disabled_periodic(self):
         self.disabled_periodic_count += 1
 
@@ -1482,12 +1484,15 @@ class MockRobot(OpModeRobot):
         self.none_periodic_count = 0
         self.periodic_count = 0
 
+    @override
     def driver_station_connected(self):
         self.driver_station_connected_count += 1
 
+    @override
     def none_periodic(self):
         self.none_periodic_count += 1
 
+    @override
     def robot_periodic(self):
         self.periodic_count += 1
 
@@ -1619,12 +1624,15 @@ def test_opmode_close_with_retained_reference(nt, started, self_cycle):
         def callback(self):
             self.callback_count += 1
 
+        @override
         def periodic(self):
             self.periodic_count += 1
 
+        @override
         def end(self):
             self.events.append("end")
 
+        @override
         def close(self):
             self.events.append("close")
             self.counts_at_close = (self.callback_count, self.periodic_count)
@@ -1745,9 +1753,11 @@ def add_logging_listeners(robot, tag: str, log: list[str]) -> list[int]:
 
 
 class ListenerOpMode(OpMode):
+    @override
     def start(self):
         pass
 
+    @override
     def end(self):
         pass
 
@@ -1780,7 +1790,7 @@ def listener_robot():
     robot_thread.join()
 
 
-def test_listener_lifecycle_and_ordering(listener_robot):
+def test_listener_lifecycle_and_ordering(listener_robot) -> None:
     PERIOD = 0.020  # 20 ms
     log: list[str] = []
     add_logging_listeners(listener_robot, "A", log)
@@ -1809,7 +1819,7 @@ def test_listener_lifecycle_and_ordering(listener_robot):
     ]
 
 
-def test_remove_listener(listener_robot):
+def test_remove_listener(listener_robot) -> None:
     PERIOD = 0.020  # 20 ms
     log: list[str] = []
     removed = add_logging_listeners(listener_robot, "removed", log)

@@ -25,8 +25,8 @@ class PytestOrderWorkerPlugin:
     def pytest_collection_modifyitems(self, items: list[pytest.Item]):
         for item in items:
             for fixture in reversed(self._state.extra_fixtures):
-                if fixture not in item.fixturenames:
-                    item.fixturenames.insert(0, fixture)
+                if fixture not in item.fixturenames:  # type: ignore[attr-defined]
+                    item.fixturenames.insert(0, fixture)  # type: ignore[attr-defined]
 
 
 class PytestOrderAdapter:

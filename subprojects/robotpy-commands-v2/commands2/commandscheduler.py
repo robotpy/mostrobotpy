@@ -5,7 +5,7 @@ import inspect
 import os.path
 import traceback
 from collections.abc import Callable, Iterable
-from typing import Any
+from typing import Any, override
 
 from telemetry import TelemetryLoggable, TelemetryTable
 from tunables import ComplexTunable, Tunable, TunableRegistry, TunableTable
@@ -627,13 +627,16 @@ class CommandScheduler(TelemetryLoggable, ComplexTunable):
     def _get_scheduled_command_ids(self) -> list[int]:
         return [id(command) for command in self._scheduled_commands]
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         table.log("Names", self._get_scheduled_command_names(), element_type=str)
         table.log("Ids", self._get_scheduled_command_ids(), element_type=int)
 
+    @override
     def get_telemetry_type(self) -> str:
         return "Scheduler"
 
+    @override
     def publish_tunable(self, table: TunableTable) -> None:
         table.publish(
             "Names",
@@ -663,5 +666,6 @@ class CommandScheduler(TelemetryLoggable, ComplexTunable):
 
         table.publish_integer_array("Cancel", lambda: [], cancel_commands)
 
+    @override
     def get_tunable_type(self) -> str:
         return "Scheduler"

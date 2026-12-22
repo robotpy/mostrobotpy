@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import commands2
 from compositiontestbase import SingleCompositionTestBase  # type: ignore
@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 
 class RepeatCommandCompositionTest(SingleCompositionTestBase):
+    @override
     def compose_single(self, member):
         return member.repeatedly()
 

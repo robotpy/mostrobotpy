@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import commands2
 from compositiontestbase import MultiCompositionTestBase  # type: ignore
@@ -10,6 +10,7 @@ if TYPE_CHECKING:
 
 
 class TestSequentialCommandGroupComposition(MultiCompositionTestBase):
+    @override
     def compose(self, *members: commands2.Command):
         return commands2.SequentialCommandGroup(*members)
 

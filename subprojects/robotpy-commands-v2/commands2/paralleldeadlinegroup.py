@@ -1,6 +1,8 @@
 # validated: 2024-01-19 DS e07de37e64f2 ParallelDeadlineGroup.java
 from __future__ import annotations
 
+from typing import override
+
 from telemetry import TelemetryTable
 
 from .command import Command, InterruptionBehavior
@@ -97,12 +99,14 @@ class ParallelDeadlineGroup(Command):
             if command.get_interruption_behavior() == InterruptionBehavior.CANCEL_SELF:
                 self._interrupt_behavior = InterruptionBehavior.CANCEL_SELF
 
+    @override
     def initialize(self):
         for command in self._commands:
             command.initialize()
             self._commands[command] = True
         self._finished = False
 
+    @override
     def execute(self):
         for command, is_running in self._commands.items():
             if not is_running:
@@ -114,6 +118,7 @@ class ParallelDeadlineGroup(Command):
                 if command == self._deadline:
                     self._finished = True
 
+    @override
     def end(self, interrupted: bool):
         for command, is_running in self._commands.items():
             if not is_running:
@@ -121,15 +126,19 @@ class ParallelDeadlineGroup(Command):
             command.end(True)
             self._commands[command] = False
 
+    @override
     def is_finished(self) -> bool:
         return self._finished
 
+    @override
     def runs_when_disabled(self) -> bool:
         return self._runs_when_disabled
 
+    @override
     def get_interruption_behavior(self) -> InterruptionBehavior:
         return self._interrupt_behavior
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         super().log_to(table)
         table.log("deadline", self._deadline.get_name())

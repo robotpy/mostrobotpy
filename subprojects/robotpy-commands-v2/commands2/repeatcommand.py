@@ -1,6 +1,8 @@
 # validated: 2024-01-19 DS 6e58db398d63 RepeatCommand.java
 from __future__ import annotations
 
+from typing import override
+
 from telemetry import TelemetryTable
 
 from .command import Command, InterruptionBehavior
@@ -31,10 +33,12 @@ class RepeatCommand(Command):
         self.requirements.update(command.get_requirements())
         self.set_name(f"Repeat({command.get_name()})")
 
+    @override
     def initialize(self):
         self._ended = False
         self._command.initialize()
 
+    @override
     def execute(self):
         if self._ended:
             self._ended = False
@@ -47,9 +51,11 @@ class RepeatCommand(Command):
             self._command.end(False)
             self._ended = True
 
+    @override
     def is_finished(self) -> bool:
         return False
 
+    @override
     def end(self, interrupted: bool):
         # Make sure we didn't already call end() (which would happen if the command finished in the
         # last call to our execute())
@@ -57,12 +63,15 @@ class RepeatCommand(Command):
             self._command.end(interrupted)
             self._ended = True
 
+    @override
     def runs_when_disabled(self) -> bool:
         return self._command.runs_when_disabled()
 
+    @override
     def get_interruption_behavior(self) -> InterruptionBehavior:
         return self._command.get_interruption_behavior()
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         super().log_to(table)
         table.log("command", self._command.get_name())

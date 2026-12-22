@@ -5,6 +5,7 @@
 #
 
 import enum
+from typing import SupportsFloat, SupportsIndex
 
 
 class ExampleSmartMotorController:
@@ -26,7 +27,7 @@ class ExampleSmartMotorController:
         super().__init__()
         self._velocity = 0.0
         self._inverted = False
-        self._leader = None
+        self._leader: ExampleSmartMotorController | None = None
 
     def set_pid(self, kp: float, ki: float, kd: float) -> None:
         """Example method for setting the PID gains of the smart controller.
@@ -78,7 +79,8 @@ class ExampleSmartMotorController:
         """Resets the encoder to zero distance."""
         pass
 
-    def set_throttle(self, velocity: float) -> None:
+    def set_throttle(self, velocity: SupportsFloat | SupportsIndex) -> None:
+        velocity = float(velocity)
         self._velocity = -velocity if self._inverted else velocity
 
     def get_throttle(self) -> float:

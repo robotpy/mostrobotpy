@@ -1,5 +1,6 @@
 import dataclasses
 from pathlib import Path
+from typing import Any, override
 
 import wpilog
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
@@ -42,16 +43,18 @@ def _make_messages():
 Outer = _make_messages()
 
 
-class OuterProto(ProtobufDescriptor[tuple[str, int], Outer]):
+class OuterProto(ProtobufDescriptor[tuple[str, int], Any]):
     """Serializes a (name, x) tuple."""
 
     message_type = Outer
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.name, msg.inner.x = value
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return (msg.name, msg.inner.x)
 

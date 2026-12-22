@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 import commands2
 from compositiontestbase import MultiCompositionTestBase  # type: ignore
@@ -14,6 +14,7 @@ import pytest
 
 
 class TestParallelRaceGroupComposition(MultiCompositionTestBase):
+    @override
     def compose(self, *members: commands2.Command):
         return commands2.ParallelRaceGroup(*members)
 

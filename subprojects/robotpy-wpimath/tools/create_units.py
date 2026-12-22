@@ -8,7 +8,7 @@ import subprocess
 import sys
 import toml
 
-out = {}
+out: dict[str, dict] = {}
 
 for f in sorted(pathlib.Path(sys.argv[1]).glob("*.h")):
     if f.name == "base.h":

@@ -19,24 +19,12 @@ if __name__ == "__main__":
     logging.basicConfig(level=logging.DEBUG)
 
     parser = argparse.ArgumentParser()
-    parser.add_argument(
-        "-p",
-        "--protocol",
-        type=int,
-        choices=[3, 4],
-        help="NT Protocol to use",
-        default=4,
-    )
     parser.add_argument("ip", type=str, help="IP address to connect to")
     args = parser.parse_args()
 
     inst = ntcore.NetworkTableInstance.get_default()
 
-    identity = basename(__file__)
-    if args.protocol == 3:
-        inst.start_client3(identity)
-    else:
-        inst.start_client4(identity)
+    inst.start_client(basename(__file__))
 
     inst.set_server(args.ip)
 

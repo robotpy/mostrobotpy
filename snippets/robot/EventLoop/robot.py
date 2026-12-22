@@ -79,7 +79,7 @@ class MyRobot(wpilib.TimedRobot):
         )
 
         # if we're at the target velocity, kick the ball into the shooter wheel
-        at_target_velocity.if_high(lambda: self.kicker.set(0.7))
+        at_target_velocity.if_high(lambda: self.kicker.set_throttle(0.7))
 
         # when we stop being at the target velocity, it means the ball was shot
         at_target_velocity.falling().if_high(

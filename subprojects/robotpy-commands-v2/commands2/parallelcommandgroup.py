@@ -1,6 +1,8 @@
 # validated: 2024-01-19 DS aaea85ff1656 ParallelCommandGroup.java
 from __future__ import annotations
 
+from typing import override
+
 from .command import Command, InterruptionBehavior
 from .commandscheduler import CommandScheduler
 from .exceptions import IllegalCommandUse
@@ -61,11 +63,13 @@ class ParallelCommandGroup(Command):
             if command.get_interruption_behavior() == InterruptionBehavior.CANCEL_SELF:
                 self._interrupt_behavior = InterruptionBehavior.CANCEL_SELF
 
+    @override
     def initialize(self):
         for command in self._commands:
             command.initialize()
             self._commands[command] = True
 
+    @override
     def execute(self):
         for command, is_running in self._commands.items():
             if not is_running:
@@ -75,6 +79,7 @@ class ParallelCommandGroup(Command):
                 command.end(False)
                 self._commands[command] = False
 
+    @override
     def end(self, interrupted: bool):
         if interrupted:
             for command, is_running in self._commands.items():
@@ -83,11 +88,14 @@ class ParallelCommandGroup(Command):
                 command.end(True)
                 self._commands[command] = False
 
+    @override
     def is_finished(self) -> bool:
         return True not in self._commands.values()
 
+    @override
     def runs_when_disabled(self) -> bool:
         return self._runs_when_disabled
 
+    @override
     def get_interruption_behavior(self) -> InterruptionBehavior:
         return self._interrupt_behavior

@@ -1,6 +1,7 @@
 import array
 import dataclasses
 import json
+from typing import SupportsFloat, SupportsIndex, SupportsInt, override
 
 import pytest
 
@@ -28,73 +29,97 @@ def backend():
         telemetry.TelemetryRegistry.reset()
 
 
+# Argument types that pybind11 accepts for int and float
+IntLike = SupportsInt | SupportsIndex
+FloatLike = SupportsFloat | SupportsIndex
+
+
 class RecordingTelemetryEntry(telemetry.TelemetryEntry):
     def __init__(self) -> None:
         super().__init__()
-        self.actions = []
+        self.actions: list[tuple] = []
 
+    @override
     def keep_duplicates(self) -> None:
         self.actions.append(("keep_duplicates",))
 
+    @override
     def set_property(self, key: str, value: str) -> None:
         self.actions.append(("property", key, value))
 
-    def log_boolean(self, value: bool, timestamp: int) -> None:
+    @override
+    def log_boolean(self, value: bool, timestamp: IntLike) -> None:
         self.actions.append(("boolean", value))
 
-    def log_int64(self, value: int, timestamp: int) -> None:
+    @override
+    def log_int64(self, value: IntLike, timestamp: IntLike) -> None:
         self.actions.append(("integer", value))
 
-    def log_float(self, value: float, timestamp: int) -> None:
+    @override
+    def log_float(self, value: FloatLike, timestamp: IntLike) -> None:
         self.actions.append(("float", value))
 
-    def log_double(self, value: float, timestamp: int) -> None:
+    @override
+    def log_double(self, value: FloatLike, timestamp: IntLike) -> None:
         self.actions.append(("double", value))
 
-    def log_string(self, value: str, type_string: str, timestamp: int) -> None:
+    @override
+    def log_string(self, value: str, type_string: str, timestamp: IntLike) -> None:
         self.actions.append(("string", value, type_string))
 
-    def log_boolean_array(self, value, timestamp: int) -> None:
+    @override
+    def log_boolean_array(self, value, timestamp: IntLike) -> None:
         self.actions.append(("boolean[]", list(value)))
 
-    def log_int16_array(self, value, timestamp: int) -> None:
+    @override
+    def log_int16_array(self, value, timestamp: IntLike) -> None:
         self.actions.append(("integer[]", list(value)))
 
-    def log_int32_array(self, value, timestamp: int) -> None:
+    @override
+    def log_int32_array(self, value, timestamp: IntLike) -> None:
         self.actions.append(("integer[]", list(value)))
 
-    def log_int64_array(self, value, timestamp: int) -> None:
+    @override
+    def log_int64_array(self, value, timestamp: IntLike) -> None:
         self.actions.append(("integer[]", list(value)))
 
-    def log_float_array(self, value, timestamp: int) -> None:
+    @override
+    def log_float_array(self, value, timestamp: IntLike) -> None:
         self.actions.append(("float[]", list(value)))
 
-    def log_double_array(self, value, timestamp: int) -> None:
+    @override
+    def log_double_array(self, value, timestamp: IntLike) -> None:
         self.actions.append(("double[]", list(value)))
 
-    def log_string_array(self, value, timestamp: int) -> None:
+    @override
+    def log_string_array(self, value, timestamp: IntLike) -> None:
         self.actions.append(("string[]", list(value)))
 
-    def log_raw(self, value, type_string: str, timestamp: int) -> None:
+    @override
+    def log_raw(self, value, type_string: str, timestamp: IntLike) -> None:
         self.actions.append(("raw", bytes(value), type_string))
 
 
 class RecordingTelemetryBackend(telemetry.TelemetryBackend):
     def __init__(self) -> None:
         super().__init__()
-        self.entries = {}
-        self.schemas = {}
-        self.removed = []
+        self.entries: dict[str, RecordingTelemetryEntry] = {}
+        self.schemas: dict[str, tuple] = {}
+        self.removed: list[str] = []
 
+    @override
     def get_entry(self, path: str) -> RecordingTelemetryEntry:
         return self.entries.setdefault(path, RecordingTelemetryEntry())
 
+    @override
     def remove_entry(self, path: str) -> None:
         self.removed.append(path)
 
+    @override
     def has_schema(self, schema_name: str) -> bool:
         return schema_name in self.schemas
 
+    @override
     def add_schema(self, schema_name: str, type_string: str, schema) -> None:
         self.schemas[schema_name] = (type_string, schema)
 
@@ -205,9 +230,11 @@ def test_python_backend_subclass_receives_logs():
 
 def test_telemetry_logs_python_object(backend):
     class Value(telemetry.TelemetryLoggable):
+        @override
         def log_to(self, table: telemetry.TelemetryTable) -> None:
             table.log("value", 3)
 
+        @override
         def get_telemetry_type(self) -> str:
             return "TestValue"
 
@@ -232,6 +259,7 @@ def test_python_log_to_type_error_is_not_retried(backend):
         def __init__(self) -> None:
             self.calls = 0
 
+        @override
         def log_to(self, table: telemetry.TelemetryTable) -> None:
             self.calls += 1
             table.log("beforeError", self.calls)
@@ -279,6 +307,7 @@ def test_python_log_to_lookup_error_is_reported(backend):
         def log_to(self):
             raise RuntimeError("log_to lookup failure")
 
+        @override
         def __str__(self) -> str:
             raise AssertionError("__str__ should not run")
 
@@ -470,6 +499,7 @@ def test_log_buffer_export_lives_through_backend_call(backend, raise_in_backend)
     source = bytearray(b"abc")
 
     class Entry(RecordingTelemetryEntry):
+        @override
         def log_raw(self, value, type_string, timestamp):
             with pytest.raises(BufferError):
                 source.extend(b"d")
@@ -478,6 +508,7 @@ def test_log_buffer_export_lives_through_backend_call(backend, raise_in_backend)
                 raise RuntimeError("backend failure")
 
     class Backend(RecordingTelemetryBackend):
+        @override
         def get_entry(self, path):
             return self.entries.setdefault(path, Entry())
 
@@ -704,7 +735,7 @@ def test_registry_add_struct_schema_adds_existing_wpistruct_class():
     }
 
 
-def test_registry_add_struct_schema_adds_new_wpistruct_class():
+def test_registry_add_struct_schema_adds_new_wpistruct_class() -> None:
     @wpistruct.make_wpistruct(name="TelemetryVelocity")
     @dataclasses.dataclass
     class TelemetryVelocity:
@@ -860,9 +891,11 @@ def test_multi_backend_fans_out_struct_schema_and_loggable_metadata():
     )
 
     class Value(telemetry.TelemetryLoggable):
+        @override
         def log_to(self, table: telemetry.TelemetryTable) -> None:
             table.log("point", TelemetryPoint(1.0, 2))
 
+        @override
         def get_telemetry_type(self) -> str:
             return "TypedValue"
 
@@ -892,6 +925,7 @@ def test_discard_parent_expands_python_object_for_non_discard_descendant():
     telemetry.TelemetryRegistry.register_backend("/robot/speed", speed_backend)
 
     class RobotSpeed(telemetry.TelemetryLoggable):
+        @override
         def log_to(self, table: telemetry.TelemetryTable) -> None:
             table.log("speed", 4.5)
 
@@ -905,10 +939,12 @@ def test_discard_parent_expands_python_object_for_non_discard_descendant():
 
 def test_discard_backend_skips_telemetry_work_and_cache_resets(backend):
     class ThrowingLoggable(telemetry.TelemetryLoggable):
+        @override
         def log_to(self, table: telemetry.TelemetryTable) -> None:
             raise AssertionError("log_to should not run")
 
     class ThrowingStr:
+        @override
         def __str__(self) -> str:
             raise AssertionError("__str__ should not run")
 

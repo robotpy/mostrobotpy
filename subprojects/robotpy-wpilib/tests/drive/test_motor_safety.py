@@ -1,3 +1,5 @@
+from typing import override
+
 import pytest
 
 from wpilib import DifferentialDrive, MecanumDrive, MotorSafety
@@ -44,9 +46,11 @@ def test_subclass_can_unregister_before_teardown(enabled_driver_station):
             self.stops = 0
             self.set_safety_enabled(True)
 
+        @override
         def _get_description(self):
             return "Test motor"
 
+        @override
         def _stop_motor(self):
             self.stops += 1
 

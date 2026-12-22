@@ -17,6 +17,9 @@ class SubprojectConfig:
 
     ci_update_yaml: bool = True
 
+    #: mypy error codes to ignore in this project's tests
+    mypy_tests_ignore: list[str] = dataclasses.field(default_factory=list)
+
 
 @dataclasses.dataclass
 class Parameters:

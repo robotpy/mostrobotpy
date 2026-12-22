@@ -9,7 +9,7 @@ if __name__ == "__main__":
     root = abspath(dirname(__file__))
     os.chdir(root)
 
-    args = []
+    args: list[str] = []
     if sys.platform == "win32":
         # MSVC doesn't directly support c++23 yet
         args = [

@@ -233,3 +233,7 @@ robot = false
 [subprojects."robotpy-commands-v2"]
 py_version = "wrapper"
 robot = true
+
+# The tests replace methods on commands, and import their helpers a second time
+# (as .util) for type checkers that treat the tests as a package
+mypy_tests_ignore = ["import-not-found", "method-assign", "no-redef"]

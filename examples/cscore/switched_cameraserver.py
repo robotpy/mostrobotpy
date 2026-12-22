@@ -24,15 +24,18 @@ def main():
 
     # Use networktables to switch the source
     # -> obviously, you can switch them however you'd like
-    def _listener(source, key, value, is_new):
-        if str(value) == "0":
+    def _listener(table: ntcore.NetworkTable, key: str, event: ntcore.Event) -> None:
+        if not isinstance(event.data, ntcore.ValueEventData):
+            return
+        value = str(event.data.value.value())
+        if value == "0":
             server.set_source(usb0)
-        elif str(value) == "1":
+        elif value == "1":
             server.set_source(usb1)
 
     table = ntcore.NetworkTableInstance.get_default().get_table("/CameraPublisher")
     table.put_string("selected", "0")
-    table.add_entry_listener(_listener, key="selected")
+    table.add_listener("selected", ntcore.EventFlags.VALUE_ALL, _listener)
 
     CS.wait_forever()
 
@@ -46,6 +49,6 @@ if __name__ == "__main__":
     # You should change this to connect to the RoboRIO
     nt = ntcore.NetworkTableInstance.get_default()
     nt.set_server("localhost")
-    nt.start_client4(__file__)
+    nt.start_client(__file__)
 
     main()

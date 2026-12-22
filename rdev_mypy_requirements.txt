@@ -1,0 +1,4 @@
+# Needed by ./rdev.sh mypy
+mypy~=2.5.0
+types-protobuf
+types-toposort

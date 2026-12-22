@@ -17,8 +17,15 @@ class NtLogForwarder:
     """
 
     _instlock = threading.Lock()
-    _instances = {}
-    _instcfg = {}
+    _instances: dict[int, "NtLogForwarder"] = {}
+    _instcfg: dict[
+        int,
+        tuple[
+            _ntcore.NetworkTableInstance.LogLevel,
+            _ntcore.NetworkTableInstance.LogLevel,
+            str,
+        ],
+    ] = {}
 
     @classmethod
     def config_logging(

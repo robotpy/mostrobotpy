@@ -46,7 +46,7 @@ class RunXrp:
                 if entry_point.name == "xrp":
                     cmd_help = argparse.SUPPRESS
                 else:
-                    cmd_help = importlib.metadata.metadata(entry_point.dist.name)[
+                    cmd_help = importlib.metadata.metadata(entry_point.dist.name)[  # type: ignore[union-attr]
                         "summary"
                     ]
             except AttributeError:

@@ -47,8 +47,7 @@ class Drivetrain:
             wpimath.Rotation3d(0, 0, math.pi / 2),
         )
 
-        self.default_val = [0.0] * 7
-        self.camera_to_object_entry = camera_to_object_topic.get_entry(self.default_val)
+        self.camera_to_object_entry = camera_to_object_topic.get_entry([0.0] * 7)
 
         # Built-in tags use the same centered field frame as the pose estimator.
         object_in_field = robotpy_fields.get_field(
@@ -177,16 +176,17 @@ class Drivetrain:
         # Publishes double array with Translation3d elements {x, y, z} and Rotation3d elements
         # {w, x, y, z} which describe the camera_to_object transformation.
         quaternion = camera_to_object.rotation().get_quaternion()
-        val = [
-            camera_to_object.x,
-            camera_to_object.y,
-            camera_to_object.z,
-            quaternion.w,
-            quaternion.x,
-            quaternion.y,
-            quaternion.z,
-        ]
-        camera_to_object_entry.set(val)
+        camera_to_object_entry.set(
+            [
+                camera_to_object.x,
+                camera_to_object.y,
+                camera_to_object.z,
+                quaternion.w,
+                quaternion.x,
+                quaternion.y,
+                quaternion.z,
+            ]
+        )
 
     def object_to_robot_pose(
         self,

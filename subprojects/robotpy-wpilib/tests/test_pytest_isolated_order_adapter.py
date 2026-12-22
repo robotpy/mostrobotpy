@@ -1,6 +1,7 @@
 import pathlib
 from types import SimpleNamespace
 from unittest.mock import MagicMock
+from typing import override
 
 import pytest
 
@@ -777,6 +778,7 @@ def test_inherited_order_marker_group_runs_in_parallel(monkeypatch):
 
 
 class _EqualMarker:
+    @override
     def __eq__(self, other):
         return isinstance(other, _EqualMarker)
 
@@ -879,6 +881,7 @@ def test_plain():
 
 def test_custom_item_without_fixtures_runs_in_process(monkeypatch, pytester):
     class CustomItem(pytest.Item):
+        @override
         def runtest(self):
             pass
 

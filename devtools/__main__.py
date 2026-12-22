@@ -5,10 +5,12 @@ import subprocess
 import sys
 
 import click
+from packaging.requirements import Requirement
 
 from .ctx import Context
 from . import ci
 from . import examples
+from . import typecheck
 
 #
 # Environment variables for configuring the builds
@@ -36,6 +38,7 @@ def main(ctx: click.Context, verbose: bool):
 
 main.add_command(ci.ci)
 main.add_command(examples.test_examples)
+main.add_command(typecheck.mypy)
 
 
 @main.command("update-pyproject")
@@ -151,7 +154,7 @@ def develop(
 def install_prereqs(ctx: Context):
     """Install developer build dependencies before running develop"""
 
-    reqs = set()
+    reqs: set[str | Requirement] = set()
     reqs.add("editables")
     reqs.add("numpy")
     reqs.add("pytest")

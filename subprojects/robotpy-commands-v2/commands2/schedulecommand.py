@@ -1,6 +1,8 @@
 # validated: 2024-01-19 DS aaea85ff1656 ScheduleCommand.java
 from __future__ import annotations
 
+from typing import override
+
 from .command import Command
 
 
@@ -20,12 +22,15 @@ class ScheduleCommand(Command):
         super().__init__()
         self._to_schedule = set(commands)
 
+    @override
     def initialize(self):
         for command in self._to_schedule:
             command.schedule()
 
+    @override
     def is_finished(self) -> bool:
         return True
 
+    @override
     def runs_when_disabled(self) -> bool:
         return True

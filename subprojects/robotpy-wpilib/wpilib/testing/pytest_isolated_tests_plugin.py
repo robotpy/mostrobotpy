@@ -231,7 +231,7 @@ class IsolatedTestsPlugin(OpModeTestingPlugin):
                 parallelism = 1
 
         self._parallelism = max(1, parallelism)
-        self._shouldstop = False
+        self._shouldstop: bool | str = False
 
     @pytest.hookimpl(trylast=True)
     def pytest_collection_modifyitems(
@@ -350,7 +350,7 @@ class IsolatedTestsPlugin(OpModeTestingPlugin):
 
         return IsolatedTestJob(
             item=item,
-            conn=pconn,
+            conn=pconn,  # type: ignore[arg-type]  # PipeConnection on Windows
             process=process,
             start_time=time.time(),
         )
@@ -504,10 +504,10 @@ class IsolatedTestsPlugin(OpModeTestingPlugin):
         if not self._shouldstop:
             self._shouldstop = "internal error in worker"
 
-    def worker_finished(self, job: IsolatedTestJob, exit_code: object | None = None):
+    def worker_finished(self, job: IsolatedTestJob, exit_code: int | None = None):
         """Emitted when a node finishes running."""
         if exit_code is not None:
-            job.exit_code = int(exit_code)
+            job.exit_code = exit_code
 
         if job.exit_code == pytest.ExitCode.INTERRUPTED and not self._shouldstop:
             self._shouldstop = "interrupted in worker"

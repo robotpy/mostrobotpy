@@ -1,10 +1,14 @@
 import weakref
+from typing import TYPE_CHECKING, override
 
 import commands2
 import pytest
 import tunables
 import wpilib
-from util import OOBoolean, OOInteger
+from util import OOBoolean, OOInteger  # type: ignore
+
+if TYPE_CHECKING:
+    from .util import OOBoolean, OOInteger
 
 
 @pytest.fixture
@@ -44,6 +48,7 @@ def test_initial_false_and_first_poll_detection(backend):
 
 def test_loop_does_not_retain_discarded_trigger_tunable():
     class Gains(tunables.ComplexTunable):
+        @override
         def publish_tunable(self, table: tunables.TunableTable) -> None:
             pass
 
@@ -96,6 +101,7 @@ def test_complex_children_activate_parent(backend):
         def __init__(self) -> None:
             self.gain = tunables.Tunable(1.0)
 
+        @override
         def publish_tunable(self, table: tunables.TunableTable) -> None:
             table.publish("gain", self.gain)
 
@@ -104,6 +110,7 @@ def test_complex_children_activate_parent(backend):
             self.gain = tunables.Tunable(1.0)
             self.child = Child()
 
+        @override
         def publish_tunable(self, table: tunables.TunableTable) -> None:
             table.publish("gain", self.gain)
             table.publish("child", self.child)

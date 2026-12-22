@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import Any
+from typing import Any, override
 
 from .command import Command
 from .subsystem import Subsystem
@@ -47,14 +47,18 @@ class FunctionalCommand(Command):
 
         self.add_requirements(*requirements)
 
+    @override
     def initialize(self):
         self._on_init()
 
+    @override
     def execute(self):
         self._on_execute()
 
+    @override
     def end(self, interrupted: bool):
         self._on_end(interrupted)
 
+    @override
     def is_finished(self) -> bool:
         return self._is_finished()

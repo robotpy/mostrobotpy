@@ -1,4 +1,5 @@
 import dataclasses
+from typing import Any, override
 
 import pytest
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
@@ -51,15 +52,17 @@ class Point:
     x: int
 
 
-class PointProto(ProtobufDescriptor[Point, Outer]):
+class PointProto(ProtobufDescriptor[Point, Any]):
     message_type = Outer
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.name = value.name
         msg.inner.x = value.x
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Point(msg.name, msg.inner.x)
 
@@ -70,14 +73,16 @@ class StructWithSerializer:
     x: wpistruct.double
 
 
-class StructWithSerializerProto(ProtobufDescriptor[StructWithSerializer, Outer]):
+class StructWithSerializerProto(ProtobufDescriptor[StructWithSerializer, Any]):
     message_type = Outer
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.inner.x = int(value.x)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return StructWithSerializer(float(msg.inner.x))
 
@@ -94,8 +99,8 @@ def backend():
         telemetry.TelemetryRegistry.reset()
 
 
-def _outer() -> "Outer":
-    value = Outer(name="hello")
+def _outer() -> Any:
+    value: Any = Outer(name="hello")
     value.inner.x = 5
     return value
 
@@ -180,6 +185,7 @@ def test_struct_is_preferred_over_protobuf(backend):
 
 def test_unregistered_object_still_logs_as_string(backend):
     class Unknown:
+        @override
         def __str__(self) -> str:
             return "unknown"
 

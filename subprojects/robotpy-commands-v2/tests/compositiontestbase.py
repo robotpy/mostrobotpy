@@ -1,10 +1,15 @@
+from typing import TYPE_CHECKING, override
+
 import commands2
 import pytest
 
 # T = TypeVar("T", bound=commands2.Command)
 # T = commands2.Command
 
-from util import *
+from util import *  # type: ignore
+
+if TYPE_CHECKING:
+    from .util import *
 
 
 class SingleCompositionTestBase:
@@ -64,6 +69,7 @@ class MultiCompositionTestBase(SingleCompositionTestBase):
     def compose(self, *members: commands2.Command):
         raise NotImplementedError
 
+    @override
     def compose_single(self, member: commands2.Command):
         return self.compose(member)
 
@@ -124,6 +130,7 @@ class MultiCompositionTestBase(SingleCompositionTestBase):
             ),
         ],
     )
+    @override
     def test_interruptible(self, expected, command1, command2, command3):
         command = self.compose(command1, command2, command3)
         assert command.get_interruption_behavior() == expected
@@ -161,6 +168,7 @@ class MultiCompositionTestBase(SingleCompositionTestBase):
             ),
         ],
     )
+    @override
     def test_run_when_disabled(self, expected, command1, command2, command3):
         command = self.compose(command1, command2, command3)
         assert command.runs_when_disabled() == expected

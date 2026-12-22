@@ -1,3 +1,5 @@
+from typing import override
+
 from wpiutil.protobuf import ProtobufDescriptor
 
 from .. import (
@@ -37,11 +39,13 @@ class Translation2dProto(
     message_type = geometry2d_pb2.ProtobufTranslation2d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.x = value.x
         msg.y = value.y
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Translation2d(msg.x, msg.y)
 
@@ -52,10 +56,12 @@ class Rotation2dProto(
     message_type = geometry2d_pb2.ProtobufRotation2d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.value = value.radians()
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Rotation2d(msg.value)
 
@@ -64,11 +70,13 @@ class Pose2dProto(ProtobufDescriptor[Pose2d, geometry2d_pb2.ProtobufPose2d]):
     message_type = geometry2d_pb2.ProtobufPose2d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         pack_nested(msg.translation, Translation2dProto, value.translation())
         pack_nested(msg.rotation, Rotation2dProto, value.rotation())
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Pose2d(
             Translation2dProto.unpack(msg.translation),
@@ -82,11 +90,13 @@ class Transform2dProto(
     message_type = geometry2d_pb2.ProtobufTransform2d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         pack_nested(msg.translation, Translation2dProto, value.translation())
         pack_nested(msg.rotation, Rotation2dProto, value.rotation())
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Transform2d(
             Translation2dProto.unpack(msg.translation),
@@ -98,12 +108,14 @@ class Twist2dProto(ProtobufDescriptor[Twist2d, geometry2d_pb2.ProtobufTwist2d]):
     message_type = geometry2d_pb2.ProtobufTwist2d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.dx = value.dx
         msg.dy = value.dy
         msg.dtheta = value.dtheta
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Twist2d(msg.dx, msg.dy, msg.dtheta)
 
@@ -114,12 +126,14 @@ class Translation3dProto(
     message_type = geometry3d_pb2.ProtobufTranslation3d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.x = value.x
         msg.y = value.y
         msg.z = value.z
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Translation3d(msg.x, msg.y, msg.z)
 
@@ -130,6 +144,7 @@ class QuaternionProto(
     message_type = geometry3d_pb2.ProtobufQuaternion
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.w = value.w
         msg.x = value.x
@@ -137,6 +152,7 @@ class QuaternionProto(
         msg.z = value.z
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Quaternion(msg.w, msg.x, msg.y, msg.z)
 
@@ -147,10 +163,12 @@ class Rotation3dProto(
     message_type = geometry3d_pb2.ProtobufRotation3d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         pack_nested(msg.q, QuaternionProto, value.get_quaternion())
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Rotation3d(QuaternionProto.unpack(msg.q))
 
@@ -159,11 +177,13 @@ class Pose3dProto(ProtobufDescriptor[Pose3d, geometry3d_pb2.ProtobufPose3d]):
     message_type = geometry3d_pb2.ProtobufPose3d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         pack_nested(msg.translation, Translation3dProto, value.translation())
         pack_nested(msg.rotation, Rotation3dProto, value.rotation())
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Pose3d(
             Translation3dProto.unpack(msg.translation),
@@ -177,11 +197,13 @@ class Transform3dProto(
     message_type = geometry3d_pb2.ProtobufTransform3d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         pack_nested(msg.translation, Translation3dProto, value.translation())
         pack_nested(msg.rotation, Rotation3dProto, value.rotation())
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Transform3d(
             Translation3dProto.unpack(msg.translation),
@@ -193,6 +215,7 @@ class Twist3dProto(ProtobufDescriptor[Twist3d, geometry3d_pb2.ProtobufTwist3d]):
     message_type = geometry3d_pb2.ProtobufTwist3d
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.dx = value.dx
         msg.dy = value.dy
@@ -202,5 +225,6 @@ class Twist3dProto(ProtobufDescriptor[Twist3d, geometry3d_pb2.ProtobufTwist3d]):
         msg.rz = value.rz
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return Twist3d(msg.dx, msg.dy, msg.dz, msg.rx, msg.ry, msg.rz)

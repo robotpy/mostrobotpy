@@ -3,6 +3,7 @@ from pathlib import Path
 import subprocess
 import sys
 import threading
+from typing import override
 
 import pytest
 
@@ -23,6 +24,7 @@ def index_server():
             self.end_headers()
             self.wfile.write(body.encode())
 
+        @override
         def log_message(self, *args):
             pass
 

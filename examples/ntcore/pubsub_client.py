@@ -17,11 +17,11 @@ if __name__ == "__main__":
     parser.add_argument("ip", type=str, help="IP address to connect to")
     args = parser.parse_args()
 
-    # Initialize NT4 client
+    # Initialize client
     inst = ntcore.NetworkTableInstance.get_default()
 
     identity = f"{basename(__file__)}-{os.getpid()}"
-    inst.start_client4(identity)
+    inst.start_client(identity)
 
     inst.set_server(args.ip)
 

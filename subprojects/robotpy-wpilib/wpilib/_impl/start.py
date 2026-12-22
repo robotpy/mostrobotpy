@@ -61,7 +61,8 @@ def _log_versions(robotpy_version: str | None):
                 # Don't actually load the entry points -- just print the
                 # packages unless we need to load them
                 dist = entry_point.dist
-                versions[dist.name] = dist.version
+                if dist is not None:
+                    versions[dist.name] = dist.version
 
         for k, v in versions.items():
             if k != "wpilib":
@@ -87,7 +88,7 @@ class RobotStarter:
 
         return self._robotpy_version
 
-    def run(self, robot_cls: wpilib.RobotBase) -> bool:
+    def run(self, robot_cls: type[wpilib.RobotBase]) -> bool:
         _log_versions(self.robotpy_version)
 
         retval = False
@@ -134,7 +135,7 @@ class RobotStarter:
 
         return retval
 
-    def start(self, robot_cls: wpilib.RobotBase) -> bool:
+    def start(self, robot_cls: type[wpilib.RobotBase]) -> bool:
         try:
             return self._start(robot_cls)
         except:
@@ -145,7 +146,7 @@ class RobotStarter:
             )
             return False
 
-    def _start(self, robot_cls: wpilib.RobotBase) -> bool:
+    def _start(self, robot_cls: type[wpilib.RobotBase]) -> bool:
         wpiutil.set_report_usage_impl(hal.report_usage)
         wpiutil.report_usage("Language", "Python")
         hal.publish_wpilib_version(f"{wpilib.__version__} (Python)")

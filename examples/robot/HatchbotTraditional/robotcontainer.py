@@ -54,7 +54,7 @@ class RobotContainer:
         self.complex_auto = ComplexAuto(self.drive, self.hatch)
 
         # Chooser
-        self.chooser = tunables.Selectable()
+        self.chooser = tunables.Selectable[commands2.Command]()
 
         # Add commands to the autonomous command chooser
         self.chooser.add_default("Simple Auto", self.simple_auto)
@@ -86,7 +86,7 @@ class RobotContainer:
 
         self.driver_controller.r1().while_true(HalveDriveVelocity(self.drive))
 
-    def get_autonomous_command(self) -> commands2.Command:
+    def get_autonomous_command(self) -> commands2.Command | None:
         return self.chooser.get_selected()
 
     def update_telemetry(self) -> None:

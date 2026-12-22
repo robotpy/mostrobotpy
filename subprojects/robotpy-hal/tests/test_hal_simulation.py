@@ -52,7 +52,7 @@ def test_periodic_callback_cancellation_releases_gil(action):
     subprocess.run([sys.executable, "-c", code, action], check=True, timeout=5)
 
 
-def test_value_changed_callback():
+def test_value_changed_callback() -> None:
 
     recv: tuple[bool, str, int] | None = None
 
