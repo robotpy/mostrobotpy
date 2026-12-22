@@ -10,7 +10,7 @@ if __name__ == "__main__":
 
     for c in data.namespace.namespaces["wpi"].namespaces["nt"].classes:
         if c.class_decl.typename.format() == "struct PubSubOptions":
-            params = []
+            params: list[tuple] = []
             docs = []
 
             for f in c.fields:

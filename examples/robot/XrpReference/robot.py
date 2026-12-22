@@ -77,7 +77,7 @@ class MyRobot(commands2.TimedCommandRobot):
         self.controller = wpilib.Joystick(0)
 
         # Create a tunable selector for autonomous routines.
-        self.chooser = tunables.Selectable()
+        self.chooser = tunables.Selectable[commands2.Command]()
 
         self._configure_button_bindings()
 

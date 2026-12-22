@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable, Hashable
+from typing import override
 
 from telemetry import TelemetryTable
 
@@ -58,27 +59,34 @@ class SelectCommand(Command):
             if command.get_interruption_behavior() == InterruptionBehavior.CANCEL_SELF:
                 self._interrupt_behavior = InterruptionBehavior.CANCEL_SELF
 
+    @override
     def initialize(self):
         self._selected_command = self._commands.get(
             self._selector(), self._default_command
         )
         self._selected_command.initialize()
 
+    @override
     def execute(self):
         self._selected_command.execute()
 
+    @override
     def end(self, interrupted: bool):
         self._selected_command.end(interrupted)
 
+    @override
     def is_finished(self) -> bool:
         return self._selected_command.is_finished()
 
+    @override
     def runs_when_disabled(self) -> bool:
         return self._runs_when_disabled
 
+    @override
     def get_interruption_behavior(self) -> InterruptionBehavior:
         return self._interrupt_behavior
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         super().log_to(table)
         table.log("selected", self._selected_command.get_name())

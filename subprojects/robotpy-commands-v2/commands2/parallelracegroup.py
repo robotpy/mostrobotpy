@@ -1,6 +1,8 @@
 # validated: 2024-01-19 DS aaea85ff1656 ParallelRaceGroup.java
 from __future__ import annotations
 
+from typing import override
+
 from .command import Command, InterruptionBehavior
 from .commandscheduler import CommandScheduler
 from .exceptions import IllegalCommandUse
@@ -63,26 +65,32 @@ class ParallelRaceGroup(Command):
             if command.get_interruption_behavior() == InterruptionBehavior.CANCEL_SELF:
                 self._interrupt_behavior = InterruptionBehavior.CANCEL_SELF
 
+    @override
     def initialize(self):
         self._finished = False
         for command in self._commands:
             command.initialize()
 
+    @override
     def execute(self):
         for command in self._commands:
             command.execute()
             if command.is_finished():
                 self._finished = True
 
+    @override
     def end(self, interrupted: bool):
         for command in self._commands:
             command.end(not command.is_finished())
 
+    @override
     def is_finished(self) -> bool:
         return self._finished
 
+    @override
     def runs_when_disabled(self) -> bool:
         return self._runs_when_disabled
 
+    @override
     def get_interruption_behavior(self) -> InterruptionBehavior:
         return self._interrupt_behavior

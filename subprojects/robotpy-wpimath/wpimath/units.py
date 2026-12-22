@@ -401,7 +401,7 @@ micrograms = float
 milligrams = float
 kilograms = float
 metric_tons = float
-pounds = float
+# pounds is also a force, and is defined there
 long_tons = float
 short_tons = float
 stone = float

@@ -18,7 +18,7 @@ if __name__ == "__main__":
 
     entries = {}
     for record in reader:
-        timestamp = record.get_timestamp() / 1000000
+        timestamp = record.get_timestamp() / 1_000_000_000
         if record.is_start():
             try:
                 data = record.get_start_data()
@@ -40,9 +40,9 @@ if __name__ == "__main__":
                 print("Finish(INVALID)")
         elif record.is_set_metadata():
             try:
-                data = record.get_set_metadata_data()
-                print(f"{data} [{timestamp}]")
-                if data.entry not in entries:
+                metadata = record.get_set_metadata_data()
+                print(f"{metadata} [{timestamp}]")
+                if metadata.entry not in entries:
                     print("...ID not found")
             except TypeError as e:
                 print("SetMetadata(INVALID)")
@@ -50,43 +50,41 @@ if __name__ == "__main__":
             print("Unrecognized control record")
         else:
             print(f"Data({record.get_entry()}, size={record.get_size()}) ", end="")
-            entry = entries.get(record.get_entry(), None)
-            if entry is None:
+            start = entries.get(record.get_entry(), None)
+            if start is None:
                 print("<ID not found>")
                 continue
-            print(f"<name='{entry.name}', type='{entry.type}'> [{timestamp}]")
+            print(f"<name='{start.name}', type='{start.type}'> [{timestamp}]")
 
             try:
                 # handle systemTime specially
-                if entry.name == "systemTime" and entry.type == "int64":
-                    dt = datetime.fromtimestamp(record.get_integer() / 1000000)
-                    print(f"  {dt:%Y-%m-%d %H:%M:%S.%f}")
+                if start.name == "systemTime" and start.type == "int64":
+                    val = record.get_integer()
+                    dt = datetime.datetime.fromtimestamp(
+                        val // 1_000_000, tz=datetime.timezone.utc
+                    ).astimezone()
+                    print(f"  {dt:%Y-%m-%d %H:%M:%S}.{val % 1_000_000:06d}")
                     continue
 
-                if entry.type == "double":
+                if start.type == "double":
                     print(f"  {record.get_double()}")
-                elif entry.type == "int64":
+                elif start.type == "int64":
                     print(f"  {record.get_integer()}")
-                elif entry.type == "string" or entry.type == "json":
+                elif start.type == "string" or start.type == "json":
                     print(f"  '{record.get_string()}'")
-                elif entry.type == "boolean":
+                elif start.type == "boolean":
                     print(f"  {record.get_boolean()}")
-                elif entry.type == "boolean[]":
-                    arr = record.get_boolean_array()
-                    print(f"  {arr}")
-                elif entry.type == "double[]":
-                    arr = record.get_double_array()
-                    print(f"  {arr}")
-                elif entry.type == "float[]":
-                    arr = record.get_float_array()
-                    print(f"  {arr}")
-                elif entry.type == "int64[]":
-                    arr = record.get_integer_array()
-                    print(f"  {arr}")
-                elif entry.type == "string[]":
-                    arr = record.get_string_array()
-                    print(f"  {arr}")
-                elif entry.type == "raw":
-                    print(f"  {record.get_raw()}")
+                elif start.type == "boolean[]":
+                    print(f"  {record.get_boolean_array()}")
+                elif start.type == "double[]":
+                    print(f"  {record.get_double_array()}")
+                elif start.type == "float[]":
+                    print(f"  {record.get_float_array()}")
+                elif start.type == "int64[]":
+                    print(f"  {record.get_integer_array()}")
+                elif start.type == "string[]":
+                    print(f"  {record.get_string_array()}")
+                elif start.type == "raw":
+                    print(f"  {record.get_raw()!r}")
             except TypeError as e:
                 print("  invalid", e)

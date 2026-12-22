@@ -1,5 +1,6 @@
 import functools
 from collections.abc import Callable
+from typing import override
 
 from google.protobuf.descriptor import FileDescriptor
 from google.protobuf.message import Message
@@ -22,7 +23,7 @@ def get_serializer(value_type: type) -> type[ProtobufDescriptor] | None:
     if serializer is not None:
         return serializer
     if issubclass(value_type, Message):
-        return message_serializer(value_type)
+        return message_serializer(value_type)  # type: ignore[arg-type]
     return None
 
 
@@ -40,7 +41,7 @@ def as_serializer(
         if issubclass(serializer, ProtobufDescriptor):
             return serializer
         if issubclass(serializer, Message):
-            return message_serializer(serializer)
+            return message_serializer(serializer)  # type: ignore[arg-type]
     hint = ""
     if isinstance(serializer, type) and get_serializer(serializer) is not None:
         hint = f"; pass its serializer, {get_serializer(serializer).__name__}, instead"
@@ -63,10 +64,12 @@ def message_serializer[M: Message](
         message_type = msg_type
 
         @classmethod
+        @override
         def pack(cls, msg: M, value: M) -> None:
             msg.CopyFrom(value)
 
         @classmethod
+        @override
         def unpack(cls, msg: M) -> M:
             return msg
 
@@ -99,7 +102,7 @@ def for_each_descriptor(
         (and so its dependencies) is skipped
     :param fn: called once per schema that still needs registering
     """
-    _walk(msg_type.DESCRIPTOR.file, exists, fn, set())
+    _walk(msg_type.DESCRIPTOR.file, exists, fn, set())  # type: ignore[arg-type]
 
 
 def _walk(

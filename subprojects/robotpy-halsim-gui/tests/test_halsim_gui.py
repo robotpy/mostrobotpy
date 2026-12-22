@@ -32,4 +32,4 @@ def test_halsim_gui():
     assert ctypes.CDLL(str(ext.with_name(sdl))).SDL_GetVersion() >= 3000000
     ctypes.CDLL(str(ext))
 
-    assert base.load_extension
+    assert callable(base.load_extension)

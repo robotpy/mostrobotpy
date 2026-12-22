@@ -37,14 +37,13 @@ class Shooter(Subsystem):
             ShooterConstants.ENCODER_DISTANCE_PER_PULSE
         )
 
+        def _stop_motors() -> None:
+            self.shooter_motor.set_throttle(0.0)
+            self.feeder_motor.set_throttle(0.0)
+
         # Set default command to turn off both the shooter and feeder motors, and then idle
         self.set_default_command(
-            self.run_once(
-                lambda: (
-                    self.shooter_motor.set_throttle(0.0),
-                    self.feeder_motor.set_throttle(0.0),
-                )
-            )
+            self.run_once(_stop_motors)
             .and_then(self.run(lambda: None))
             .with_name("Idle")
         )
@@ -57,7 +56,7 @@ class Shooter(Subsystem):
         """
 
         def _run_shooter() -> None:
-            self.shooter_motor.set(
+            self.shooter_motor.set_throttle(
                 self.shooter_feedforward.calculate(setpoint_rotations_per_second)
                 + self.shooter_feedback.calculate(
                     self.shooter_encoder.get_rate(), setpoint_rotations_per_second
@@ -69,6 +68,6 @@ class Shooter(Subsystem):
             self.run(_run_shooter),
             # Wait until the shooter has reached the setpoint, and then run the feeder
             cmd.wait_until(self.shooter_feedback.at_setpoint).and_then(
-                InstantCommand(lambda: self.feeder_motor.set(1))
+                InstantCommand(lambda: self.feeder_motor.set_throttle(1))
             ),
         ).with_name("Shoot")

@@ -2,6 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
+from typing import override
 
 from telemetry import TelemetryTable
 
@@ -42,6 +43,7 @@ class ConditionalCommand(Command):
         self.add_requirements(*on_true.get_requirements())
         self.add_requirements(*on_false.get_requirements())
 
+    @override
     def initialize(self):
         if self.condition():
             self.selected_command = self.on_true
@@ -50,21 +52,26 @@ class ConditionalCommand(Command):
 
         self.selected_command.initialize()
 
+    @override
     def execute(self):
         assert self.selected_command is not None
         self.selected_command.execute()
 
+    @override
     def end(self, interrupted: bool):
         assert self.selected_command is not None
         self.selected_command.end(interrupted)
 
+    @override
     def is_finished(self) -> bool:
         assert self.selected_command is not None
         return self.selected_command.is_finished()
 
+    @override
     def runs_when_disabled(self) -> bool:
         return self.on_true.runs_when_disabled() and self.on_false.runs_when_disabled()
 
+    @override
     def get_interruption_behavior(self) -> InterruptionBehavior:
         if (
             self.on_true.get_interruption_behavior() == InterruptionBehavior.CANCEL_SELF
@@ -75,6 +82,7 @@ class ConditionalCommand(Command):
         else:
             return InterruptionBehavior.CANCEL_INCOMING
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         super().log_to(table)
         table.log("onTrue", self.on_true.get_name())

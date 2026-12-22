@@ -1,5 +1,6 @@
 # validated: 2024-01-24 DS 192a28af4731 DeferredCommand.java
 from collections.abc import Callable
+from typing import override
 
 from telemetry import TelemetryTable
 
@@ -41,6 +42,7 @@ class DeferredCommand(Command):
         self._command = self._null_command
         self.add_requirements(*requirements)
 
+    @override
     def initialize(self):
         cmd = self._supplier()
         if cmd is not None:
@@ -48,16 +50,20 @@ class DeferredCommand(Command):
             CommandScheduler.get_instance().register_composed_commands([self._command])
         self._command.initialize()
 
+    @override
     def execute(self):
         self._command.execute()
 
+    @override
     def is_finished(self):
         return self._command.is_finished()
 
+    @override
     def end(self, interrupted):
         self._command.end(interrupted)
         self._command = self._null_command
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         super().log_to(table)
         table.log(

@@ -6,7 +6,7 @@ from __future__ import annotations
 
 from collections.abc import Callable
 from enum import Enum
-from typing import TYPE_CHECKING, Any, Self, TypeAlias
+from typing import TYPE_CHECKING, Any, Self, TypeAlias, override
 
 if TYPE_CHECKING:
     from .subsystem import Subsystem
@@ -388,6 +388,7 @@ class Command(TelemetryLoggable, ComplexTunable):
         from .wrappercommand import WrapperCommand
 
         class W(WrapperCommand):
+            @override
             def runs_when_disabled(self) -> bool:
                 return does_run_when_disabled
 
@@ -403,6 +404,7 @@ class Command(TelemetryLoggable, ComplexTunable):
         from .wrappercommand import WrapperCommand
 
         class W(WrapperCommand):
+            @override
             def get_interruption_behavior(self) -> InterruptionBehavior:
                 return behavior
 
@@ -420,6 +422,7 @@ class Command(TelemetryLoggable, ComplexTunable):
         from .wrappercommand import WrapperCommand
 
         class W(WrapperCommand):
+            @override
             def end(self, interrupted: bool) -> None:
                 self._command.end(interrupted)
                 end(interrupted)
@@ -501,6 +504,7 @@ class Command(TelemetryLoggable, ComplexTunable):
         wrapper.set_name(name)
         return wrapper
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         from .commandscheduler import CommandScheduler
 
@@ -510,9 +514,11 @@ class Command(TelemetryLoggable, ComplexTunable):
         table.log("interruptBehavior", self.get_interruption_behavior().name)
         table.log("runsWhenDisabled", self.runs_when_disabled())
 
+    @override
     def get_telemetry_type(self) -> str:
         return "Command"
 
+    @override
     def publish_tunable(self, table: TunableTable) -> None:
 
         def on_set(value: bool) -> None:
@@ -526,5 +532,6 @@ class Command(TelemetryLoggable, ComplexTunable):
         table.publish_string("name", self.get_name, self.set_name, mutable=False)
         table.publish_boolean("running", self.is_scheduled, on_set)
 
+    @override
     def get_tunable_type(self) -> str:
         return "Command"

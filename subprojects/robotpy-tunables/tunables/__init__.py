@@ -1,5 +1,6 @@
 from abc import ABC, abstractmethod
 from collections.abc import Callable
+from typing import override
 
 from . import _init__tunables
 
@@ -127,11 +128,13 @@ class Selectable[T](ComplexTunable):
         """Sets the listener called when a valid option is selected."""
         self._listener = listener
 
+    @override
     def publish_tunable(self, table: TunableTable) -> None:
         table.publish("default", self._default)
         table.publish("options", self._options)
         table.publish("selected", self._selected)
 
+    @override
     def get_tunable_type(self) -> str:
         return "Selectable"
 

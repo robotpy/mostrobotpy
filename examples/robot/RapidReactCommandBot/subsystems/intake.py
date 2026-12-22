@@ -36,9 +36,9 @@ class Intake(Subsystem):
 
     def retract_command(self) -> Command:
         """Returns a command that turns off and retracts the intake."""
-        return self.run_once(
-            lambda: (
-                self.motor.set_throttle(0.0),
-                self.pistons.set(wpilib.DoubleSolenoid.Value.REVERSE),
-            )
-        ).with_name("Retract")
+
+        def _retract() -> None:
+            self.motor.set_throttle(0.0)
+            self.pistons.set(wpilib.DoubleSolenoid.Value.REVERSE)
+
+        return self.run_once(_retract).with_name("Retract")

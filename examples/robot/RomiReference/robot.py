@@ -78,7 +78,7 @@ class MyRobot(commands2.TimedCommandRobot):
         self.controller = wpilib.Joystick(0)
 
         # Create a tunable selector for autonomous routines.
-        self.chooser = tunables.Selectable()
+        self.chooser = tunables.Selectable[commands2.Command]()
 
         # NOTE: The I/O pin functionality of the 5 exposed I/O pins depends on the hardware "overlay"
         # that is specified when launching the wpilib-ws server on the Romi raspberry pi.

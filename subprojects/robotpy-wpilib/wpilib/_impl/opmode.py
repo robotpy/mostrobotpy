@@ -49,7 +49,7 @@ def attach_metadata(
     if "_wpilib_opmode_metadata" in cls.__dict__:
         raise ValueError("multiple opmode decorators are not allowed")
 
-    cls._wpilib_opmode_metadata = OpModeMetadata(
+    cls._wpilib_opmode_metadata = OpModeMetadata(  # type: ignore[attr-defined]
         mode,
         cls.__name__ if name == "" else name,
         group,
@@ -234,6 +234,8 @@ def _resolved_origin(module_name: str) -> Path | None:
             search_path = None
         else:
             search_path = list(getattr(search_locations, "_path", search_locations))
+    if spec is None:
+        return None
     return _path_from_origin(spec.origin)
 
 

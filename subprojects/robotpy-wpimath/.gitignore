@@ -1,4 +1,6 @@
 *.py[ciod]
+# checked-in protobuf stubs; hatch also uses this file to decide what goes in the wheel
+!*_pb2.pyi
 __pycache__
 *.egg-info
 .venv

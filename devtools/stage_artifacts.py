@@ -12,6 +12,7 @@ import shutil
 from urllib.error import HTTPError
 from urllib.parse import unquote, urlsplit
 from urllib.request import Request, urlopen
+from typing import override
 
 
 class SimpleIndexParser(HTMLParser):
@@ -19,6 +20,7 @@ class SimpleIndexParser(HTMLParser):
         super().__init__()
         self.filenames = set()
 
+    @override
     def handle_starttag(self, tag, attrs):
         if tag == "a":
             href = dict(attrs).get("href")

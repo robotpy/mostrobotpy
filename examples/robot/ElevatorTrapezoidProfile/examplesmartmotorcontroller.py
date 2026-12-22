@@ -5,7 +5,7 @@
 #
 
 import enum
-from typing import override
+from typing import SupportsFloat, SupportsIndex, override
 
 import wpilib
 
@@ -29,7 +29,7 @@ class ExampleSmartMotorController(wpilib.MotorController):
         super().__init__()
         self._velocity = 0.0
         self._inverted = False
-        self._leader = None
+        self._leader: ExampleSmartMotorController | None = None
 
     def set_pid(self, kp: float, ki: float, kd: float) -> None:
         """Example method for setting the PID gains of the smart controller.
@@ -82,7 +82,8 @@ class ExampleSmartMotorController(wpilib.MotorController):
         pass
 
     @override
-    def set_throttle(self, throttle: float) -> None:
+    def set_throttle(self, throttle: SupportsFloat | SupportsIndex) -> None:
+        throttle = float(throttle)
         self._velocity = -throttle if self._inverted else throttle
 
     @override

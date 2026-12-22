@@ -37,7 +37,7 @@ class MyRobot(TimedCommandRobot):
         # Configure default commands and condition bindings on robot startup
         self.configure_bindings()
 
-        self.autonomous_command = None
+        self.autonomous_command: Command | None = None
 
     def configure_bindings(self) -> None:
         """Use this method to define bindings between conditions and commands. These are useful for

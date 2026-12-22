@@ -106,13 +106,13 @@ class Drive(Subsystem):
         :param distance: The distance to drive forward in meters
         :param velocity: The fraction of max velocity at which to drive
         """
+
+        def _reset_encoders() -> None:
+            self.left_encoder.reset()
+            self.right_encoder.reset()
+
         return (
-            self.run_once(
-                lambda: (
-                    self.left_encoder.reset(),
-                    self.right_encoder.reset(),
-                )
-            )
+            self.run_once(_reset_encoders)
             .and_then(self.run(lambda: self.drive.arcade_drive(velocity, 0)))
             .until(
                 lambda: max(

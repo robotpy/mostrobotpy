@@ -24,7 +24,7 @@ def program_start_sim():
             halsim.resume_timing()
 
 
-def test_wait_for_program_start_ignores_stale_notifier(program_start_sim):
+def test_wait_for_program_start_ignores_stale_notifier(program_start_sim) -> None:
     """A notifier armed before program start must not satisfy the wait.
 
     The old Python wait_for_program_start only checked

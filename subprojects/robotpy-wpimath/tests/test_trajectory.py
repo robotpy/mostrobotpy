@@ -49,7 +49,7 @@ def get_test_trajectory(config: TrajectoryConfig) -> DrivetrainSplineTrajectory:
 #
 
 
-def test_drivetrain_spline_trajectory_parameterizer():
+def test_drivetrain_spline_trajectory_parameterizer() -> None:
     start = Pose2d(1, 1, 0)
     end = Pose2d(2, 2, math.pi / 2)
 
@@ -60,7 +60,9 @@ def test_drivetrain_spline_trajectory_parameterizer():
     # sample the pose and curvature along the spline
     points: list[tuple[Pose2d, float]] = []
     for i in range(100):
-        points.append(spline.get_point(i / 100))
+        point = spline.get_point(i / 100)
+        assert point is not None
+        points.append(point)
 
     trajectory = DrivetrainSplineTrajectoryParameterizer.parameterize(
         points, [], 0, 0, 4, 3, False

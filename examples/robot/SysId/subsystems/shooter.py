@@ -73,7 +73,7 @@ class Shooter(Subsystem):
     def _log(self, sys_id_routine: SysIdRoutineLog) -> None:
         # Record a frame for the shooter motor.
         sys_id_routine.motor("shooter-wheel").voltage(
-            self.shooter_motor.get() * RobotController.get_battery_voltage()
+            self.shooter_motor.get_throttle() * RobotController.get_battery_voltage()
         ).angular_position(self.shooter_encoder.get_distance()).angular_velocity(
             self.shooter_encoder.get_rate()
         )

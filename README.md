@@ -81,6 +81,18 @@ Debug and `__FILE__` paths become relative. Disabled by default on all platforms
 It can be a slow process, see the [semiwrap documentation](https://semiwrap.readthedocs.io/en/stable/tips.html)
 for tips to make it more efficient.
 
+Type checking
+-------------
+
+Once the packages are installed (via `develop` or from wheels), you can run mypy on
+all of the python code in this repository, or on a single package and its tests:
+
+    pip install -r rdev_mypy_requirements.txt
+    ./rdev.sh mypy
+    ./rdev.sh mypy NAME
+
+The mypy settings are in the root `pyproject.toml`.
+
 Cross Compilation
 -----------------
 

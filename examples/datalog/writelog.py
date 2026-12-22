@@ -3,7 +3,14 @@
 import argparse
 import pathlib
 
-from wpilog import DataLog, BooleanLogEntry, StringArrayLogEntry, RawLogEntry
+from wpilog import (
+    BooleanLogEntry,
+    DataLog,
+    DataLogBackgroundWriter,
+    DataLogWriter,
+    RawLogEntry,
+    StringArrayLogEntry,
+)
 
 if __name__ == "__main__":
     parser = argparse.ArgumentParser()
@@ -11,9 +18,9 @@ if __name__ == "__main__":
     args = parser.parse_args()
 
     if args.out.is_dir():
-        datalog = DataLog(str(args.out))
+        datalog: DataLog = DataLogBackgroundWriter(str(args.out))
     else:
-        datalog = DataLog(str(args.out.parent), args.out.name)
+        datalog = DataLogWriter(str(args.out))
 
     bools = BooleanLogEntry(datalog, "/bools")
     bools.append(True)
@@ -26,3 +33,5 @@ if __name__ == "__main__":
     raw = RawLogEntry(datalog, "/raws")
     raw.append(b"\x01\x02\x03")
     raw.append(b"\x04\x05\x06")
+
+    datalog.stop()

@@ -326,6 +326,16 @@ jobs:
       run: |
         python -m devtools ci check-wpistructs
 
+    - name: Install mypy
+      run: |
+        python -m pip --disable-pip-version-check install -r rdev_mypy_requirements.txt
+        # nothing depends on this, so it isn't installed by the previous steps
+        python -m pip --disable-pip-version-check install --no-index --find-links dist --find-links dist-other robotpy-halsim-ds-socket
+
+    - name: Run mypy
+      run: |
+        python -m devtools mypy
+
     - uses: actions/upload-artifact@v7
       with:
         name: "pypi-meson-${{ runner.os }}-${{ runner.arch }}-${{ matrix.python_version }}"

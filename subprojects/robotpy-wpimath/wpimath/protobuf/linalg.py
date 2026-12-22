@@ -1,4 +1,4 @@
-from typing import TYPE_CHECKING
+from typing import TYPE_CHECKING, override
 
 from wpiutil.protobuf import ProtobufDescriptor
 
@@ -24,6 +24,7 @@ class MatrixProto(
     message_type = wpimath_pb2.ProtobufMatrix
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         import numpy as np
 
@@ -34,6 +35,7 @@ class MatrixProto(
         msg.data[:] = array.ravel(order="C").tolist()
 
     @classmethod
+    @override
     def unpack(cls, msg):
         import numpy as np
 
@@ -55,6 +57,7 @@ class VectorProto(
     message_type = wpimath_pb2.ProtobufVector
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         import numpy as np
 
@@ -66,6 +69,7 @@ class VectorProto(
         msg.rows[:] = array.tolist()
 
     @classmethod
+    @override
     def unpack(cls, msg):
         import numpy as np
 

@@ -16,7 +16,7 @@ def _convert_validation_error(fname, ve: errors.ValidationError) -> ValidationEr
     locs = []
     msg = []
 
-    e = ve
+    e: BaseException | None = ve
     while e is not None:
 
         if isinstance(e, errors.WrongFieldError):
@@ -31,8 +31,8 @@ def _convert_validation_error(fname, ve: errors.ValidationError) -> ValidationEr
     loc = "".join(locs)
     if loc.startswith("."):
         loc = loc[1:]
-    msg = "\n  ".join(msg)
-    vmsg = f"{fname}: {loc}:\n  {msg}"
+    text = "\n  ".join(msg)
+    vmsg = f"{fname}: {loc}:\n  {text}"
     return ValidationError(vmsg)
 
 

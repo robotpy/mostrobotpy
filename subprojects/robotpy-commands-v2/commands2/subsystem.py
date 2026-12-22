@@ -4,7 +4,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import TYPE_CHECKING, Self
+from typing import TYPE_CHECKING, Self, override
 
 if TYPE_CHECKING:
     from .command import Command
@@ -26,6 +26,8 @@ class Subsystem(TelemetryLoggable):
     method in order for the :func:`.periodic` method to be called. It is recommended that this method be called from the
     constructor of users' Subsystem implementations.
     """
+
+    _subsystem: str
 
     def __new__(cls, *arg, **kwargs) -> Self:
         instance = super().__new__(cls)
@@ -197,6 +199,7 @@ class Subsystem(TelemetryLoggable):
         """
         self._name = name
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         default = self.get_default_command()
         table.log(".hasDefault", default is not None)
@@ -219,5 +222,6 @@ class Subsystem(TelemetryLoggable):
 
         table.log(".command", get_current())
 
+    @override
     def get_telemetry_type(self) -> str:
         return "Subsystem"

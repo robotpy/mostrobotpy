@@ -1,3 +1,5 @@
+from typing import override
+
 from wpiutil.protobuf import ProtobufDescriptor
 
 from .. import (
@@ -26,6 +28,7 @@ class ArmFeedforwardProto(
     message_type = controller_pb2.ProtobufArmFeedforward
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.ks = value.get_ks()
         msg.kg = value.get_kg()
@@ -33,6 +36,7 @@ class ArmFeedforwardProto(
         msg.ka = value.get_ka()
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return ArmFeedforward(msg.ks, msg.kg, msg.kv, msg.ka)
 
@@ -43,6 +47,7 @@ class ElevatorFeedforwardProto(
     message_type = controller_pb2.ProtobufElevatorFeedforward
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.ks = value.get_ks()
         msg.kg = value.get_kg()
@@ -50,6 +55,7 @@ class ElevatorFeedforwardProto(
         msg.ka = value.get_ka()
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return ElevatorFeedforward(msg.ks, msg.kg, msg.kv, msg.ka)
 
@@ -62,12 +68,14 @@ class SimpleMotorFeedforwardProto(
     message_type = controller_pb2.ProtobufSimpleMotorFeedforward
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.ks = value.get_ks()
         msg.kv = value.get_kv()
         msg.ka = value.get_ka()
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return SimpleMotorFeedforward(msg.ks, msg.kv, msg.ka)
 
@@ -81,6 +89,7 @@ class SimpleMotorFeedforwardMetersProto(
     """Same message as :class:`SimpleMotorFeedforwardProto`; unpacks to the meters variant."""
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return SimpleMotorFeedforwardMeters(msg.ks, msg.kv, msg.ka)
 
@@ -94,6 +103,7 @@ class DifferentialDriveFeedforwardProto(
     message_type = controller_pb2.ProtobufDifferentialDriveFeedforward
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.kvLinear = value.kv_linear
         msg.kaLinear = value.ka_linear
@@ -101,6 +111,7 @@ class DifferentialDriveFeedforwardProto(
         msg.kaAngular = value.ka_angular
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return DifferentialDriveFeedforward(
             msg.kvLinear, msg.kaLinear, msg.kvAngular, msg.kaAngular
@@ -116,10 +127,12 @@ class DifferentialDriveWheelVoltagesProto(
     message_type = controller_pb2.ProtobufDifferentialDriveWheelVoltages
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.left = value.left
         msg.right = value.right
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return DifferentialDriveWheelVoltages(msg.left, msg.right)

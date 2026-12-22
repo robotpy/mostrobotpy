@@ -1,3 +1,5 @@
+from typing import override
+
 from wpiutil.protobuf import ProtobufDescriptor
 
 from .. import CubicHermiteSpline, QuinticHermiteSpline
@@ -20,6 +22,7 @@ class CubicHermiteSplineProto(
     message_type = spline_pb2.ProtobufCubicHermiteSpline
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         initial = value.get_initial_control_vector()
         final = value.get_final_control_vector()
@@ -29,6 +32,7 @@ class CubicHermiteSplineProto(
         msg.y_final[:] = final.y
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return CubicHermiteSpline(
             _control_vector("x_initial", msg.x_initial, 2),
@@ -44,6 +48,7 @@ class QuinticHermiteSplineProto(
     message_type = spline_pb2.ProtobufQuinticHermiteSpline
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         initial = value.get_initial_control_vector()
         final = value.get_final_control_vector()
@@ -53,6 +58,7 @@ class QuinticHermiteSplineProto(
         msg.y_final[:] = final.y
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return QuinticHermiteSpline(
             _control_vector("x_initial", msg.x_initial, 3),

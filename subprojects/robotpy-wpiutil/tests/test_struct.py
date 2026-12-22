@@ -260,7 +260,7 @@ def test_user_tuple_array_unpack_does_not_collide_with_similar_field_names():
     assert wpistruct.unpack(TupleArrayNameCollisionStruct, wpistruct.pack(v)) == v
 
 
-def test_user_tuple_array_rejects_mixed_types():
+def test_user_tuple_array_rejects_mixed_types() -> None:
     with pytest.raises(
         TypeError,
         match=re.escape(
@@ -275,7 +275,7 @@ def test_user_tuple_array_rejects_mixed_types():
             value: tuple[int, float]
 
 
-def test_user_rejects_unsupported_type_with_tuple_in_supported_list():
+def test_user_rejects_unsupported_type_with_tuple_in_supported_list() -> None:
     with pytest.raises(
         TypeError,
         match=re.escape(

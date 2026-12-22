@@ -1,3 +1,5 @@
+from typing import Any, override
+
 import pytest
 from google.protobuf import descriptor_pb2, descriptor_pool, message_factory
 
@@ -131,16 +133,18 @@ def test_unparseable_value_returns_default(nt: ntcore.NetworkTableInstance):
     assert sub.read_queue() == []
 
 
-class OuterProto(ProtobufDescriptor[tuple[str, int], Outer]):
+class OuterProto(ProtobufDescriptor[tuple[str, int], Any]):
     """Serializes a (name, x) tuple, and rejects a negative x on the way in."""
 
     message_type = Outer
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.name, msg.inner.x = value
 
     @classmethod
+    @override
     def unpack(cls, msg):
         if msg.inner.x < 0:
             raise ValueError("x must not be negative")
@@ -173,17 +177,19 @@ def test_serializer_rejected_values_are_dropped(nt: ntcore.NetworkTableInstance)
 
 
 # "str" as a string so it isn't registered: built-in types can't take a WPIProto attribute
-class LookupProto(ProtobufDescriptor["str", Outer]):
+class LookupProto(ProtobufDescriptor["str", Any]):
     """Unpacks by dict lookup, so an unknown x raises KeyError rather than ValueError."""
 
     message_type = Outer
     _NAMES = {1: "one"}
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.inner.x = next(k for k, v in cls._NAMES.items() if v == value)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return cls._NAMES[msg.inner.x]
 

@@ -7,6 +7,7 @@
 
 import sys
 import threading
+from typing import override
 
 import wpilib
 import wpinet
@@ -27,6 +28,7 @@ class MyRobot(wpilib.TimedRobot):
         if not self._detector.start():
             print("USB device detection is unavailable", file=sys.stderr)
 
+    @override
     def robot_periodic(self) -> None:
         # Detector callbacks execute on a worker thread, so protect SerialPort
         # use with the same lock used when callbacks open and close it.
@@ -72,6 +74,7 @@ class MyRobot(wpilib.TimedRobot):
             self._serial_path = ""
             print("Closed disconnected serial device")
 
+    @override
     def end_competition(self) -> None:
         # Stop the callback thread before releasing state used by the callbacks.
         self._detector.stop()

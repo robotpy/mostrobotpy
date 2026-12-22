@@ -2,7 +2,7 @@
 from __future__ import annotations
 
 from collections.abc import Callable
-from typing import overload
+from typing import overload, override
 
 from wpilib import Timer
 from wpimath import units
@@ -78,8 +78,10 @@ TypeError: WaitUntilCommand(): incompatible function arguments. The following ar
 Invoked with: {format_args_kwargs(self, *args, **kwargs)}
 """)
 
+    @override
     def is_finished(self) -> bool:
         return self._condition()
 
+    @override
     def runs_when_disabled(self) -> bool:
         return True

@@ -31,7 +31,7 @@ class MyRobot(commands2.TimedCommandRobot):
         initialization code.
         """
         super().__init__()
-        self.autonomous_command = None
+        self.autonomous_command: commands2.Command | None = None
         # The robot's subsystems
         self.drive = Drive()
         self.intake = Intake()

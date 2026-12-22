@@ -1,5 +1,5 @@
 import inspect
-from typing import Any, TypeVar
+from typing import Any, TypeVar, override
 
 import commands2
 from wpilib.simulation import pause_timing, resume_timing, step_timing
@@ -11,7 +11,7 @@ def full_subclass_of(cls: type[Y]) -> type[Y]:
     # Pybind classes can't be monkeypatched.
     # This generates a subclass with every method filled out
     # so that it can be monkeypatched.
-    retlist = []
+    retlist: list[type[Y]] = []
     clsname = cls.__name__  # + "_Subclass"
     classdef = f"class {clsname}(cls):\n"
     for name in dir(cls):
@@ -57,7 +57,8 @@ class OOInteger:
         self.value += value
         return self.value
 
-    def __eq__(self, value: float) -> bool:
+    @override
+    def __eq__(self, value: object) -> bool:
         return self.value == value
 
     def __lt__(self, value: float) -> bool:
@@ -77,6 +78,7 @@ class OOBoolean:
     def set(self, value: bool):
         self.value = value
 
+    @override
     def __eq__(self, value: object) -> bool:
         return self.value == value
 
@@ -98,6 +100,7 @@ class InternalButton(commands2.button.Trigger):
     def set_pressed(self, value: bool):
         self.pressed = value
 
+    @override
     def __call__(self) -> bool:
         return self.pressed
 
@@ -120,7 +123,8 @@ class OOFloat:
         self.value += value
         return self.value
 
-    def __eq__(self, value: float) -> bool:
+    @override
+    def __eq__(self, value: object) -> bool:
         return self.value == value
 
     def __lt__(self, value: float) -> bool:
@@ -156,7 +160,7 @@ def _get_all_args_as_kwargs(method, *args, **kwargs) -> dict[str, Any]:
     except TypeError:
         # Pybind methods can't be inspected
         # The exact args/kwargs that are passed in are checked instead
-        r = {}
+        r: dict[Any, Any] = {}
         for idx, arg in enumerate(args):
             r[idx] = arg
         r.update(kwargs)
@@ -252,6 +256,7 @@ class _verify:
         self.obj = obj
         self.times = times.times
 
+    @override
     def __getattribute__(self, name: str) -> Any:
         def self_dot(name: str):
             return super(_verify, self).__getattribute__(name)

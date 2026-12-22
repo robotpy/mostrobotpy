@@ -1,7 +1,7 @@
 import types
 from abc import ABC, abstractmethod
 from collections.abc import Iterator
-from typing import ClassVar, Union, get_args, get_origin
+from typing import ClassVar, Union, get_args, get_origin, override
 
 from google.protobuf.message import Message
 
@@ -25,6 +25,7 @@ class ProtobufDescriptor[T, M: Message](ABC):
     #: The generated message class this serializer reads and writes.
     message_type: ClassVar[type[Message]]
 
+    @override
     def __init_subclass__(cls, **kwargs) -> None:
         super().__init_subclass__(**kwargs)
         # Only the subclass's own bases: getattr would also find a parent's __orig_bases__ and

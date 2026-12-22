@@ -44,7 +44,7 @@ class _NtProperty:
     @classmethod
     def on_instance_post_reset(cls, inst: NetworkTableInstance):
         with cls._instlock:
-            props = cls._instances.get(inst._get_handle(), [])
+            props = cls._instances.get(inst._get_handle(), weakref.WeakSet())
             for prop in props:
                 prop.reset()
 
@@ -107,7 +107,7 @@ def ntproperty(
     default_value,
     *,
     write_default: bool = True,
-    doc: str = None,
+    doc: str | None = None,
     persistent: bool = False,
     type: NetworkTableType | None = None,
     inst: NetworkTableInstance | None = None,

@@ -1,3 +1,5 @@
+from typing import override
+
 from wpiutil.protobuf import ProtobufDescriptor
 
 from .. import (
@@ -25,6 +27,7 @@ class HolonomicSampleProto(
     message_type = trajectory_pb2.ProtobufHolonomicSample
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.time = value.time
         pack_nested(msg.pose, Pose2dProto, value.pose)
@@ -32,6 +35,7 @@ class HolonomicSampleProto(
         pack_nested(msg.accelerations, ChassisAccelerationsProto, value.acceleration)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return HolonomicSample(
             msg.time,
@@ -47,6 +51,7 @@ class DifferentialSampleProto(
     message_type = trajectory_pb2.ProtobufDifferentialSample
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.time = value.time
         pack_nested(msg.pose, Pose2dProto, value.pose)
@@ -56,6 +61,7 @@ class DifferentialSampleProto(
         msg.right_velocity = value.right_velocity
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return DifferentialSample(
             msg.time,
@@ -73,12 +79,14 @@ class HolonomicTrajectoryProto(
     message_type = trajectory_pb2.ProtobufHolonomicTrajectory
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         del msg.samples[:]
         for sample in value.samples():
             HolonomicSampleProto.pack(msg.samples.add(), sample)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         # Raises ValueError if there are no samples, like the trajectory constructor.
         return HolonomicTrajectory(
@@ -94,12 +102,14 @@ class DifferentialTrajectoryProto(
     message_type = trajectory_pb2.ProtobufDifferentialTrajectory
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         del msg.samples[:]
         for sample in value.samples():
             DifferentialSampleProto.pack(msg.samples.add(), sample)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return DifferentialTrajectory(
             [DifferentialSampleProto.unpack(s) for s in msg.samples]

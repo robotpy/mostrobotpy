@@ -1,4 +1,5 @@
 import threading
+from typing import override
 
 import pytest
 
@@ -18,6 +19,7 @@ class MockRobot(TimesliceRobot):
         super().__init__(0.002, 0.005)
         self.robot_periodic_count = 0
 
+    @override
     def robot_periodic(self):
         self.robot_periodic_count += 1
 

@@ -1,4 +1,5 @@
 import threading
+from typing import override
 
 import pytest
 
@@ -38,48 +39,63 @@ class MockRobot(TimedRobot):
         self.teleop_periodic_count = 0
         self.utility_periodic_count = 0
 
+    @override
     def simulation_start(self):
         self.simulation_start_count += 1
 
+    @override
     def disabled_start(self):
         self.disabled_start_count += 1
 
+    @override
     def autonomous_start(self):
         self.autonomous_start_count += 1
 
+    @override
     def teleop_start(self):
         self.teleop_start_count += 1
 
+    @override
     def utility_start(self):
         self.utility_start_count += 1
 
+    @override
     def robot_periodic(self):
         self.robot_periodic_count += 1
 
+    @override
     def simulation_periodic(self):
         self.simulation_periodic_count += 1
 
+    @override
     def disabled_periodic(self):
         self.disabled_periodic_count += 1
 
+    @override
     def autonomous_periodic(self):
         self.autonomous_periodic_count += 1
 
+    @override
     def teleop_periodic(self):
         self.teleop_periodic_count += 1
 
+    @override
     def utility_periodic(self):
         self.utility_periodic_count += 1
 
+    @override
     def disabled_end(self):
         self.disabled_end_count += 1
 
+    @override
     def autonomous_end(self):
         self.autonomous_end_count += 1
 
+    @override
     def teleop_end(self):
         self.teleop_end_count += 1
 
+    @override
     def utility_end(self):
         self.utility_end_count += 1
 
@@ -287,24 +303,31 @@ def test_utility_mode(robot: MockRobot):
 
 def test_enabled_periodic(wpilib_state, nt):
     class Robot(MockRobot):
+        @override
         def disabled_periodic(self):
             calls.append("disabled")
 
+        @override
         def autonomous_periodic(self):
             calls.append("autonomous")
 
+        @override
         def teleop_periodic(self):
             calls.append("teleop")
 
+        @override
         def utility_periodic(self):
             calls.append("utility")
 
+        @override
         def enabled_periodic(self):
             calls.append("enabled")
 
+        @override
         def robot_periodic(self):
             calls.append("robot")
 
+        @override
         def simulation_periodic(self):
             calls.append("simulation")
 

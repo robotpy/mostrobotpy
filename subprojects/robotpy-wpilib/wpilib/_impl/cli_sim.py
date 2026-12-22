@@ -34,7 +34,7 @@ class RobotSim:
             self.simexts[entry_point.name] = sim_ext_module
 
             try:
-                cmd_help = importlib.metadata.metadata(entry_point.dist.name)["summary"]
+                cmd_help = importlib.metadata.metadata(entry_point.dist.name)["summary"]  # type: ignore[union-attr]
             except AttributeError:
                 cmd_help = "Load specified simulation extension"
             parser.add_argument(

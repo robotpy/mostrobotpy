@@ -17,8 +17,8 @@ try:
     import commands2
     from commands2.button.commandgenerichid import _reset_command_generic_hid_data
 except ImportError:
-    commands2 = None
-    _reset_command_generic_hid_data = None
+    commands2 = None  # type: ignore[assignment]
+    _reset_command_generic_hid_data = None  # type: ignore[assignment]
 
 from .controller import RobotTestController
 from ._opmode import OpModeTestingPlugin

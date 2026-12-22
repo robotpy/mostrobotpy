@@ -1,3 +1,5 @@
+from typing import override
+
 import pytest
 
 import telemetry
@@ -50,12 +52,13 @@ def test_pid_controller_python_log_override_receives_native_table(telemetry_back
     received = []
 
     class CustomPID(PIDController):
+        @override
         def log_to(self, table: _telemetry._NativeTelemetryTable) -> None:
             received.append(table)
             table.log("value", 9, element_type=None)
             table.log("values", [1, 2], element_type=int)
             with pytest.raises(TypeError, match="element_type must be a Python type"):
-                table.log("invalid", [1], element_type="int[]")
+                table.log("invalid", [1], element_type="int[]")  # type: ignore[arg-type]
 
     telemetry.log("pid", CustomPID(0.5, 0.0, 0.0))
 
@@ -68,10 +71,11 @@ def test_pid_controller_python_log_override_receives_native_table(telemetry_back
 
 def test_pid_controller_python_publish_override_receives_native_table(
     tunable_backend,
-):
+) -> None:
     received: list[tunables.TunableTable] = []
 
     class CustomPID(PIDController):
+        @override
         def publish_tunable(self, table: tunables.TunableTable) -> None:
             received.append(table)
             table.add_double("custom", 4.0)

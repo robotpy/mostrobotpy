@@ -1,4 +1,5 @@
 import re
+from typing import override
 
 import pytest
 import telemetry
@@ -99,7 +100,7 @@ class DashboardSelectable:
 
 
 def make_selectable() -> tunables.Selectable[int]:
-    chooser = tunables.Selectable()
+    chooser = tunables.Selectable[int]()
     chooser.add_default("one", 1)
     chooser.add("two", 2)
     return chooser
@@ -130,10 +131,11 @@ def test_telemetry_tunable_flat_namespace():
 
 def test_field2d_python_publish_override_receives_native_table(
     mock_tunable_backend,
-):
+) -> None:
     received: list[tunables.TunableTable] = []
 
     class CustomField(wpilib.Field2d):
+        @override
         def publish_tunable(self, table: tunables.TunableTable) -> None:
             received.append(table)
             table.add_int("custom", 3)

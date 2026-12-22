@@ -1,6 +1,8 @@
 # validated: 2024-01-20 DS ad0859a8c9ec WrapperCommand.java
 from __future__ import annotations
 
+from typing import override
+
 from .command import Command, InterruptionBehavior
 from .commandscheduler import CommandScheduler
 
@@ -28,18 +30,21 @@ class WrapperCommand(Command):
         self._command = command
         self.set_name(self._command.get_name())
 
+    @override
     def initialize(self):
         """
         The initial subroutine of a command. Called once when the command is initially scheduled.
         """
         self._command.initialize()
 
+    @override
     def execute(self):
         """
         The main body of a command. Called repeatedly while the command is scheduled.
         """
         self._command.execute()
 
+    @override
     def end(self, interrupted: bool):
         """
         The action to take when the command ends. Called when either the command finishes normally, or
@@ -52,6 +57,7 @@ class WrapperCommand(Command):
         """
         self._command.end(interrupted)
 
+    @override
     def is_finished(self) -> bool:
         """
         Whether the command has finished. Once a command finishes, the scheduler will call its end()
@@ -61,6 +67,7 @@ class WrapperCommand(Command):
         """
         return self._command.is_finished()
 
+    @override
     def get_requirements(self) -> set:
         """
         Specifies the set of subsystems used by this command. Two commands cannot use the same
@@ -75,6 +82,7 @@ class WrapperCommand(Command):
         """
         return self._command.get_requirements()
 
+    @override
     def runs_when_disabled(self) -> bool:
         """
         Whether the given command should run when the robot is disabled. Override to return true if the
@@ -84,5 +92,6 @@ class WrapperCommand(Command):
         """
         return self._command.runs_when_disabled()
 
+    @override
     def get_interruption_behavior(self) -> InterruptionBehavior:
         return self._command.get_interruption_behavior()

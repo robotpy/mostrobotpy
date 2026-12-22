@@ -187,8 +187,8 @@ class CommandGamepad:
     def get_right_y(self) -> float:
         return self._gamepad.get_right_y()
 
-    def get_left_trigger_axis(self) -> float:
-        return self._gamepad.get_left_trigger_axis()
+    def get_left_trigger(self) -> float:
+        return self._gamepad.get_left_trigger()
 
-    def get_right_trigger_axis(self) -> float:
-        return self._gamepad.get_right_trigger_axis()
+    def get_right_trigger(self) -> float:
+        return self._gamepad.get_right_trigger()

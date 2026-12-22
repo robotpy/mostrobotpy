@@ -54,7 +54,7 @@ def make_renderer(
         ),
         subprojects={"demo": SimpleNamespace(py_version="wrapper")},
     )
-    return PyprojectRenderer(cfg, tmp_path / "subprojects")
+    return PyprojectRenderer(cfg, tmp_path / "subprojects")  # type: ignore[arg-type]
 
 
 def test_render_all_replaces_every_managed_value(tmp_path):

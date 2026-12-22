@@ -100,7 +100,7 @@ def test_division() -> None:
 def test_unpack() -> None:
     velocities = ChassisVelocities(1, 1, 0.5)
 
-    vx, vy, omega = velocities
+    vx, vy, omega = iter(velocities)
 
     assert math.isclose(1, vx)
     assert math.isclose(1, vy)

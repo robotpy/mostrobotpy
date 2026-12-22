@@ -1,3 +1,5 @@
+from collections.abc import Sequence
+
 import pytest
 
 from ntcore import NetworkTableInstance, NetworkTableType
@@ -148,7 +150,7 @@ def test_selectable_control(nt: NetworkTableInstance):
     t = nt.get_table("/Tunables/Autonomous Mode")
     assert t.get_string("selected/tune", None) == "foo"
 
-    t.put_string_array("options", ("option1", "option2"))
+    t.put_string_array("options", ["option1", "option2"])
     assert c.get_choices() == ["option1", "option2"]
 
 
@@ -167,8 +169,8 @@ def test_selectable_control_empty_selection_falls_back(nt: NetworkTableInstance)
 
 
 def test_selectable_control_callbacks(nt: NetworkTableInstance):
-    choices = []
-    selected = []
+    choices: list[Sequence[str]] = []
+    selected: list[str | None] = []
 
     c = SelectableControl(
         "Autonomous Mode",
@@ -183,7 +185,7 @@ def test_selectable_control_callbacks(nt: NetworkTableInstance):
 
     assert selected == ["option1"]
 
-    t.put_string_array("options", ("option1", "option2"))
+    t.put_string_array("options", ["option1", "option2"])
     t.put_string("selected/value", "option2")
     nt.wait_for_listener_queue(1.0)
 
@@ -202,7 +204,7 @@ def test_selectable_control_callbacks(nt: NetworkTableInstance):
 def test_selectable_control_default_callback_treats_empty_selection_as_unset(
     nt: NetworkTableInstance,
 ):
-    selected = []
+    selected: list[str | None] = []
 
     c = SelectableControl(
         "Autonomous Mode",
@@ -226,7 +228,7 @@ def test_selectable_control_default_callback_treats_empty_selection_as_unset(
 def test_selectable_control_callbacks_deduplicate_initial_empty_selection(
     nt: NetworkTableInstance,
 ):
-    selected = []
+    selected: list[str | None] = []
     t = nt.get_table("/Tunables/Autonomous Mode")
     t.put_string("default", "option1")
     t.put_string("selected/value", "")
@@ -247,7 +249,7 @@ def test_selectable_control_callbacks_deduplicate_initial_empty_selection(
 def test_selectable_control_callbacks_deduplicate_tune_and_echo(
     nt: NetworkTableInstance,
 ):
-    selected = []
+    selected: list[str | None] = []
     t = nt.get_table("/Tunables/Autonomous Mode")
 
     c = SelectableControl(

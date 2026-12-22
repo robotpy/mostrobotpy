@@ -1,3 +1,5 @@
+from typing import override
+
 from wpiutil.protobuf import ProtobufDescriptor
 
 from .. import (
@@ -26,6 +28,7 @@ class DCMotorProto(ProtobufDescriptor[DCMotor, system_pb2.ProtobufDCMotor]):
     message_type = system_pb2.ProtobufDCMotor
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.nominal_voltage = value.nominal_voltage
         msg.stall_torque = value.stall_torque
@@ -34,6 +37,7 @@ class DCMotorProto(ProtobufDescriptor[DCMotor, system_pb2.ProtobufDCMotor]):
         msg.free_speed = value.free_speed
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return DCMotor(
             msg.nominal_voltage,
@@ -86,6 +90,7 @@ class LinearSystemProto(
     message_type = system_pb2.ProtobufLinearSystem
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         import numpy as np
 
@@ -108,6 +113,7 @@ class LinearSystemProto(
         pack_nested(msg.d, MatrixProto, np.reshape(value.d(), (outputs, inputs)))
 
     @classmethod
+    @override
     def unpack(cls, msg):
         key = (msg.num_states, msg.num_inputs, msg.num_outputs)
         system = _LINEAR_SYSTEMS.get(key)

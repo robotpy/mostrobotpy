@@ -7,6 +7,8 @@
 import cscore as cs
 from wpiutil import PixelFormat
 
+camera: cs.VideoSource
+
 if hasattr(cs, "UsbCamera"):
     camera = cs.UsbCamera("usbcam", 0)
     camera.set_video_mode(PixelFormat.MJPEG, 320, 240, 30)
@@ -14,7 +16,9 @@ else:
     import cv2
     import threading
 
-    camera = cs.CvSource("cvsource", PixelFormat.MJPEG, 320, 240, 30)
+    cv_source = cs.CvSource("cvsource", PixelFormat.MJPEG, 320, 240, 30)
+
+    camera = cv_source
 
     # tell OpenCV to capture video for us
     cap = cv2.VideoCapture(0)
@@ -27,7 +31,7 @@ else:
         while True:
             retval, img = cap.read(img)
             if retval:
-                camera.put_frame(img)
+                cv_source.put_frame(img)
 
     th = threading.Thread(target=_thread, daemon=True)
     th.start()

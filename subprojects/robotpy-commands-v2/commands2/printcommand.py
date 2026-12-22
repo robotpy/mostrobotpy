@@ -1,6 +1,8 @@
 # validated: 2024-01-19 DS 8ac45f20bb47 PrintCommand.java
 from __future__ import annotations
 
+from typing import override
+
 from .instantcommand import InstantCommand
 
 
@@ -17,5 +19,6 @@ class PrintCommand(InstantCommand):
         """
         super().__init__(lambda: print(message))
 
+    @override
     def runs_when_disabled(self) -> bool:
         return True

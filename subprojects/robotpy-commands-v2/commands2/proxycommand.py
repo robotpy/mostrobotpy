@@ -1,6 +1,8 @@
 # validated: 2024-01-19 DS 192a28af4731 ProxyCommand.java
 from __future__ import annotations
 
+from typing import override
+
 from telemetry import TelemetryTable
 
 from .command import Command
@@ -17,7 +19,7 @@ class ProxyCommand(Command):
     If this command is interrupted, it will cancel the command.
     """
 
-    _command: Command
+    _command: Command | None
 
     def __init__(self, command: Command):
         """
@@ -31,24 +33,29 @@ class ProxyCommand(Command):
         self.set_name(f"Proxy({command.get_name()})")
         self._command = command
 
+    @override
     def initialize(self):
         self._command.schedule()
 
+    @override
     def end(self, interrupted: bool):
         assert self._command is not None
         if interrupted:
             self._command.cancel()
         self._command = None
 
+    @override
     def execute(self):
         pass
 
+    @override
     def is_finished(self) -> bool:
         # because we're between `initialize` and `end`, `self._command` is necessarily not None
         # but if called otherwise and m_command is None,
         # it's UB, so we can do whatever we want -- like return true.
         return self._command is None or not self._command.is_scheduled()
 
+    @override
     def runs_when_disabled(self) -> bool:
         """
         Whether the given command should run when the robot is disabled. Override to return true if the
@@ -58,6 +65,7 @@ class ProxyCommand(Command):
         """
         return True
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         super().log_to(table)
         table.log(

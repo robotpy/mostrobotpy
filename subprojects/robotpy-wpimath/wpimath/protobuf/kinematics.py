@@ -1,3 +1,5 @@
+from typing import override
+
 from wpiutil.protobuf import ProtobufDescriptor
 
 from .. import (
@@ -47,12 +49,14 @@ class ChassisVelocitiesProto(
     message_type = kinematics_pb2.ProtobufChassisVelocities
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.vx = value.vx
         msg.vy = value.vy
         msg.omega = value.omega
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return ChassisVelocities(msg.vx, msg.vy, msg.omega)
 
@@ -65,12 +69,14 @@ class ChassisAccelerationsProto(
     message_type = kinematics_pb2.ProtobufChassisAccelerations
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.ax = value.ax
         msg.ay = value.ay
         msg.alpha = value.alpha
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return ChassisAccelerations(msg.ax, msg.ay, msg.alpha)
 
@@ -83,10 +89,12 @@ class DifferentialDriveKinematicsProto(
     message_type = kinematics_pb2.ProtobufDifferentialDriveKinematics
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.trackwidth = value.trackwidth
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return DifferentialDriveKinematics(msg.trackwidth)
 
@@ -100,11 +108,13 @@ class DifferentialDriveWheelVelocitiesProto(
     message_type = kinematics_pb2.ProtobufDifferentialDriveWheelVelocities
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.left = value.left
         msg.right = value.right
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return DifferentialDriveWheelVelocities(msg.left, msg.right)
 
@@ -118,11 +128,13 @@ class DifferentialDriveWheelAccelerationsProto(
     message_type = kinematics_pb2.ProtobufDifferentialDriveWheelAccelerations
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.left = value.left
         msg.right = value.right
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return DifferentialDriveWheelAccelerations(msg.left, msg.right)
 
@@ -136,11 +148,13 @@ class DifferentialDriveWheelPositionsProto(
     message_type = kinematics_pb2.ProtobufDifferentialDriveWheelPositions
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.left = value.left
         msg.right = value.right
 
     @classmethod
+    @override
     def unpack(cls, msg):
         # The Python binding only has a default constructor for this type.
         positions = DifferentialDriveWheelPositions()
@@ -157,6 +171,7 @@ class MecanumDriveKinematicsProto(
     message_type = kinematics_pb2.ProtobufMecanumDriveKinematics
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         pack_nested(msg.front_left, Translation2dProto, value.get_front_left())
         pack_nested(msg.front_right, Translation2dProto, value.get_front_right())
@@ -164,6 +179,7 @@ class MecanumDriveKinematicsProto(
         pack_nested(msg.rear_right, Translation2dProto, value.get_rear_right())
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return MecanumDriveKinematics(
             Translation2dProto.unpack(msg.front_left),
@@ -181,6 +197,7 @@ class MecanumDriveWheelPositionsProto(
     message_type = kinematics_pb2.ProtobufMecanumDriveWheelPositions
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.front_left = value.front_left
         msg.front_right = value.front_right
@@ -188,6 +205,7 @@ class MecanumDriveWheelPositionsProto(
         msg.rear_right = value.rear_right
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return MecanumDriveWheelPositions(
             msg.front_left, msg.front_right, msg.rear_left, msg.rear_right
@@ -202,6 +220,7 @@ class MecanumDriveWheelVelocitiesProto(
     message_type = kinematics_pb2.ProtobufMecanumDriveWheelVelocities
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.front_left = value.front_left
         msg.front_right = value.front_right
@@ -209,6 +228,7 @@ class MecanumDriveWheelVelocitiesProto(
         msg.rear_right = value.rear_right
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return MecanumDriveWheelVelocities(
             msg.front_left, msg.front_right, msg.rear_left, msg.rear_right
@@ -224,6 +244,7 @@ class MecanumDriveWheelAccelerationsProto(
     message_type = kinematics_pb2.ProtobufMecanumDriveWheelAccelerations
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.front_left = value.front_left
         msg.front_right = value.front_right
@@ -231,6 +252,7 @@ class MecanumDriveWheelAccelerationsProto(
         msg.rear_right = value.rear_right
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return MecanumDriveWheelAccelerations(
             msg.front_left, msg.front_right, msg.rear_left, msg.rear_right
@@ -263,12 +285,14 @@ class SwerveDriveKinematicsProto(
     message_type = kinematics_pb2.ProtobufSwerveDriveKinematics
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         del msg.modules[:]
         for module in value.get_modules():
             Translation2dProto.pack(msg.modules.add(), module)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         count = len(msg.modules)
         kinematics = _SWERVE_KINEMATICS.get(count)
@@ -288,11 +312,13 @@ class SwerveModulePositionProto(
     message_type = kinematics_pb2.ProtobufSwerveModulePosition
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.distance = value.distance
         pack_nested(msg.angle, Rotation2dProto, value.angle)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return SwerveModulePosition(msg.distance, Rotation2dProto.unpack(msg.angle))
 
@@ -305,11 +331,13 @@ class SwerveModuleVelocityProto(
     message_type = kinematics_pb2.ProtobufSwerveModuleVelocity
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.velocity = value.velocity
         pack_nested(msg.angle, Rotation2dProto, value.angle)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return SwerveModuleVelocity(msg.velocity, Rotation2dProto.unpack(msg.angle))
 
@@ -322,11 +350,13 @@ class SwerveModuleAccelerationProto(
     message_type = kinematics_pb2.ProtobufSwerveModuleAcceleration
 
     @classmethod
+    @override
     def pack(cls, msg, value):
         msg.acceleration = value.acceleration
         pack_nested(msg.angle, Rotation2dProto, value.angle)
 
     @classmethod
+    @override
     def unpack(cls, msg):
         return SwerveModuleAcceleration(
             msg.acceleration, Rotation2dProto.unpack(msg.angle)

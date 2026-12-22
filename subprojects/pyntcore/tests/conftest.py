@@ -44,7 +44,7 @@ class NtTestBase:
     Object for managing a live pair of NT server/client
     """
 
-    _wait_lock = None
+    _wait_lock: Condition | None = None
 
     def __init__(self):
         self.reset()
@@ -90,6 +90,7 @@ class NtTestBase:
 
     def _wait_cb(self, evt: Event):
         logger.info("wait-callback %s: %s", self.__class__.__name__, evt)
+        assert self._wait_lock is not None
         with self._wait_lock:
             self._wait += 1
             self._wait_lock.notify()

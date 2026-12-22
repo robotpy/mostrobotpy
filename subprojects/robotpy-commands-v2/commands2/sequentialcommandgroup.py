@@ -1,6 +1,8 @@
 # validated: 2024-01-19 DS aaea85ff1656 SequentialCommandGroup.java
 from __future__ import annotations
 
+from typing import override
+
 from telemetry import TelemetryTable
 
 from .command import Command, InterruptionBehavior
@@ -55,11 +57,13 @@ class SequentialCommandGroup(Command):
             if command.get_interruption_behavior() == InterruptionBehavior.CANCEL_SELF:
                 self._interrupt_behavior = InterruptionBehavior.CANCEL_SELF
 
+    @override
     def initialize(self):
         self._current_command_index = 0
         if self._commands:
             self._commands[0].initialize()
 
+    @override
     def execute(self):
         if not self._commands:
             return
@@ -73,6 +77,7 @@ class SequentialCommandGroup(Command):
             if self._current_command_index < len(self._commands):
                 self._commands[self._current_command_index].initialize()
 
+    @override
     def end(self, interrupted: bool):
         if (
             interrupted
@@ -83,15 +88,19 @@ class SequentialCommandGroup(Command):
 
         self._current_command_index = -1
 
+    @override
     def is_finished(self) -> bool:
         return self._current_command_index == len(self._commands)
 
+    @override
     def runs_when_disabled(self) -> bool:
         return self._runs_when_disabled
 
+    @override
     def get_interruption_behavior(self) -> InterruptionBehavior:
         return self._interrupt_behavior
 
+    @override
     def log_to(self, table: TelemetryTable) -> None:
         super().log_to(table)
         table.log("index", self._current_command_index)
